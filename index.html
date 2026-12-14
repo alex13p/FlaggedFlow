@@ -338,6 +338,7 @@
   main { padding-bottom:96px !important; }
   .ph { display:flex; gap:14px; align-items:flex-start; }
   .ph .phm { flex:1; min-width:0; }
+  .ph .phm .ttl, .ph .phm .hint { overflow-wrap:anywhere; }
   @media (max-width:1100px) { .stats { grid-template-columns:repeat(3, minmax(0,1fr)); } }
   @media (max-width:900px) { .board, .todayv, .week { grid-template-columns:1fr; } main { padding:12px; } }
 
@@ -481,7 +482,9 @@
   .sh-l .hint { margin-top:2px; }
   .sh-ok { color:var(--md-primary) !important; }
   /* full-screen task page */
-  #mPage { position:fixed; inset:0; z-index:40; overflow:auto; background:var(--md-surface); overscroll-behavior:contain; }
+  body.mv { overflow-x:hidden; }
+  .mv #view, .mv #mPage, .mv .panel { overflow-x:hidden; max-width:100vw; }
+  #mPage { position:fixed; inset:0; z-index:40; overflow-y:auto; background:var(--md-surface); overscroll-behavior:contain; }
   #mPage[hidden] { display:none; }
   .m-paged { overflow:hidden; }
   .m-pageh { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:8px; padding:8px 12px 8px 4px; background:var(--md-surface-container); }
@@ -1694,7 +1697,7 @@ function mountPanel(root, m, opts = {}) {
       <div class="ttlrow"><div class="ttl" data-part="ttl">${esc(taskTitle(m))}</div>
         <button class="icon" data-act="rename" title="Rename task" aria-label="Rename task"><span class="ms">edit</span></button></div>
       <div class="hint" data-part="subj"${meta.title ? '' : ' hidden'}>Email subject: ${esc(m.subject || '(no subject)')}</div>
-      <div class="hint">${esc(fromName(m))} &lt;${esc(m.from?.emailAddress?.address || '')}&gt; · received ${fmtDay(new Date(m.receivedDateTime))} ·
+      <div class="hint p-from">${esc(fromName(m))}${/^[^/\s]+@[^\s]+$/.test(m.from?.emailAddress?.address || '') ? ` &lt;${esc(m.from.emailAddress.address)}&gt;` : ''} · received ${fmtDay(new Date(m.receivedDateTime))} ·
         <a href="${esc(m.webLink)}" target="_blank" rel="noopener">Open in Outlook</a></div>
       <div class="c-badges">${taskBadges(m, { status:true })}</div>
     </div></div>

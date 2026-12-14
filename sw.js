@@ -1,7 +1,7 @@
 // FlaggedFlow service worker: makes the app installable and opens it quickly.
 // Network first, so updates show up straight away; the cached copy is only used when offline.
 // Only the app's own files (and the sign-in library) are cached. Mail, calendar and sign-in traffic never is.
-const CACHE = 'flaggedflow-v2';
+const CACHE = 'flaggedflow-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
