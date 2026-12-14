@@ -37,5 +37,6 @@ The IDs are saved on that device only. To set up another device, or a colleague'
 
 ## Good to know
 
+- **Mobile and desktop views.** Phones open the mobile view (bottom tabs, full-screen tasks, swipe through Triage) and larger screens open the desktop view. Switch with the phone icon in the desktop header, or **Switch to desktop view** in the mobile menu. The choice is remembered on that device.
+- In the mobile view, move tasks between board columns with the ⇄ button, book them into your calendar from Week with the 📅 button, and press and hold a task in Tasks to select several.
 - Notifications only appear while FlaggedFlow is open.
-- On a touchscreen, set priorities and time slots from a task's details rather than by dragging.

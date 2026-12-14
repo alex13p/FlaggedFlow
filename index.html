@@ -377,6 +377,152 @@
     .dlg-b { padding:0 16px 8px; }
     .dlg-f { padding:12px 16px 16px; flex-wrap:wrap; }
   }
+
+  /* ======================= Mobile view (body.mv) ======================= */
+  .mv.m-in > header { display:none; }
+  .mv.m-in main { max-width:none; padding:0 0 calc(150px + env(safe-area-inset-bottom)) !important; }
+  .mv.m-in.m-hasbar main { padding-bottom:calc(230px + env(safe-area-inset-bottom)) !important; }
+  .mv .sp { flex:1; }
+  .m-top { position:sticky; top:0; z-index:15; height:56px; display:flex; align-items:center; gap:4px; padding:0 4px 0 14px; background:var(--md-surface-container); }
+  .m-top h2 { font-size:20px; font-weight:400; margin:0 0 0 6px; }
+  .m-logo svg { width:28px; height:28px; display:block; }
+  .m-top button.icon { width:44px; height:44px; }
+  .m-top button .ms, .m-search .ms { font-size:22px; }
+  .m-search { position:sticky; top:56px; z-index:14; display:flex; align-items:center; gap:8px; padding:6px 4px 6px 16px; background:var(--md-surface-container); }
+  .m-search input { flex:1; border:none !important; background:transparent; font-size:16px !important; padding:8px 0 !important; }
+  .m-chips { display:flex; gap:8px; overflow-x:auto; padding:10px 12px 4px; scrollbar-width:none; }
+  .m-chips::-webkit-scrollbar { display:none; }
+  .m-chip { flex:none; height:34px; padding:0 12px; border-radius:17px; gap:6px; font-size:13px; border:1px solid var(--md-outline-variant); color:var(--md-on-surface-variant); background:transparent; }
+  .m-chip .ms { font-size:17px; color:var(--tone); }
+  .m-chip b { font-weight:500; color:var(--tone); }
+  .m-chip.on { background:var(--tone-bg); border-color:var(--tone); color:var(--md-on-surface); }
+  .mv #view { padding:8px 12px 0; }
+  .m-rowh { display:flex; align-items:center; gap:8px; margin:4px 0 8px; flex-wrap:wrap; }
+  .m-rowh .tabs.seg button { padding:0 14px; }
+  #mTriHead { padding:8px 12px 0; }
+  #mTriHead:empty { display:none; }
+  #mTriHead .prog { margin:0 0 8px; }
+  .m-h { font-size:13px; font-weight:500; letter-spacing:.3px; color:var(--md-on-surface-variant); margin:14px 4px 8px; }
+  .m-h.over { color:var(--c-red); } .m-h.tod { color:var(--c-amber); }
+  .m-tip { text-align:center; margin:12px 0; }
+  .m-none { padding:8px 12px 12px; }
+  .mv .card { -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; margin-bottom:8px; }
+  .mv .card:hover { transform:none; }
+  .mv .card .ct { font-size:15px; }
+  .m-card { position:relative; }
+  .m-card.selecting .card { margin-left:36px; }
+  .m-chk { position:absolute; left:4px; top:50%; transform:translateY(-50%); font-size:24px !important; color:var(--md-on-surface-variant); }
+  .m-card.picked .m-chk { color:var(--md-primary); }
+  .m-cw { position:relative; }
+  .m-cw .card { padding-right:52px; }
+  .m-move { position:absolute; right:4px; top:6px; width:44px !important; height:44px; color:var(--md-on-surface) !important; }
+  .m-move .ms { font-size:22px; }
+  .m-col { background:color-mix(in srgb, var(--tone-bg) 25%, var(--md-surface-container-low)); border-radius:16px; padding:4px 8px 4px; margin-bottom:12px; border-top:3px solid var(--tone); }
+  .m-colh { all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:10px; padding:10px 4px; font-weight:500; cursor:pointer; }
+  .m-colh .ch-ic { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:var(--tone); color:#1a1c20; }
+  .m-colh .ch-ic .ms { font-size:18px; }
+  .m-colh .cnt { margin-left:auto; font-size:12px; background:var(--tone-bg); color:var(--tone); border-radius:10px; padding:0 8px; line-height:20px; }
+  .m-weekbar b { font-weight:500; }
+  .m-days { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-bottom:12px; }
+  .m-days button { all:unset; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; padding:8px 0 6px; border-radius:14px; cursor:pointer; background:var(--md-surface-container-low); font-size:12px; color:var(--md-on-surface-variant); }
+  .m-days button b { font-size:18px; font-weight:500; color:var(--md-on-surface); line-height:24px; }
+  .m-days button i { font-style:normal; height:10px; line-height:10px; color:var(--md-primary); letter-spacing:1px; }
+  .m-days button.now b { color:var(--md-primary); }
+  .m-days button.on { background:var(--md-primary-container); color:var(--md-on-primary-container); }
+  .m-days button.on b { color:var(--md-on-primary-container); }
+  .m-agenda { display:flex; flex-direction:column; gap:6px; }
+  .m-ev { display:flex; align-items:center; gap:12px; min-height:52px; padding:6px 4px 6px 12px; border-radius:12px; background:var(--md-surface-container-low); border-left:4px solid var(--md-outline-variant); }
+  .m-ev.task { border-left-color:var(--tone); background:color-mix(in srgb, var(--tone-bg) 35%, var(--md-surface-container-low)); }
+  .m-ev.chase { border-left-color:var(--c-purple); }
+  .m-ev.allday { border-left-color:var(--c-teal); }
+  .m-when { width:48px; flex:none; font-size:13px; line-height:16px; }
+  .m-evt { flex:1; min-width:0; font-size:14px; }
+  .m-ev.task .m-evt, .m-ev.chase .m-evt { cursor:pointer; font-weight:500; }
+  /* bottom navigation */
+  .m-nav { position:fixed; left:0; right:0; bottom:0; z-index:30; display:grid; grid-template-columns:repeat(5, 1fr); background:var(--md-surface-container); padding:6px 0 calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -1px 0 var(--md-outline-variant); }
+  .m-nav button { all:unset; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; font-size:12px; font-weight:500; color:var(--md-on-surface-variant); }
+  .m-ni { position:relative; width:56px; height:30px; border-radius:15px; display:grid; place-items:center; }
+  .m-ni .ms { font-size:22px; }
+  .m-nav button.on { color:var(--md-on-surface); }
+  .m-nav button.on .m-ni { background:var(--md-secondary-container); color:var(--md-on-secondary-container); }
+  .m-ni .n { position:absolute; top:-2px; right:6px; font-size:11px; line-height:16px; min-width:16px; padding:0 4px; border-radius:8px; background:var(--md-error); color:var(--md-on-error); text-align:center; }
+  .m-ni .n.blue { background:var(--md-primary); color:var(--md-on-primary); }
+  /* action bar above the navigation */
+  .m-bar { position:fixed; left:0; right:0; bottom:calc(66px + env(safe-area-inset-bottom)); z-index:29; display:grid; grid-template-columns:repeat(7, 1fr); gap:2px; padding:6px 4px; background:var(--md-surface-container-high); box-shadow:0 -4px 16px rgba(0,0,0,.35); border-radius:20px 20px 0 0; }
+  .m-bar[hidden] { display:none; }
+  .m-bar > button, .m-bulkb button { all:unset; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:54px; border-radius:14px; font-size:11.5px; font-weight:500; color:var(--md-on-surface); cursor:pointer; }
+  .m-bar > button .ms, .m-bulkb button .ms { font-size:24px; }
+  .m-bar > button:active, .m-bulkb button:active { background:var(--md-secondary-container); }
+  .m-bar > button.pri { background:var(--md-primary); color:var(--md-on-primary); }
+  .m-bar.bulk { display:block; padding:4px 8px 8px; }
+  .m-bulkh { display:flex; align-items:center; gap:8px; }
+  .m-bulkb { display:grid; grid-template-columns:repeat(6, 1fr); gap:2px; }
+  .m-bulkb button:disabled { opacity:.38; }
+  .mv .fab { right:16px; bottom:calc(82px + env(safe-area-inset-bottom)); width:56px; height:56px; padding:0; border-radius:16px; font-size:0; gap:0; justify-content:center; }
+  .mv .fab .ms { font-size:26px; }
+  .mv .fab kbd { display:none; }
+  .mv #toast { left:12px; right:12px; min-width:0; bottom:calc(150px + env(safe-area-inset-bottom)); z-index:70; }
+  /* bottom sheets: choices and every dialog */
+  .mv dialog { margin:auto 0 0; width:100vw; max-width:100vw; max-height:90dvh; border-radius:28px 28px 0 0; padding-bottom:env(safe-area-inset-bottom); }
+  .mv dialog.wide { width:100vw; }
+  .mv .dlg-b { max-height:calc(90dvh - 150px); }
+  .mv dialog input, .mv dialog select, .mv dialog textarea { font-size:16px !important; }
+  .sh-grab { width:32px; height:4px; border-radius:2px; background:var(--md-outline); margin:12px auto 4px; }
+  .sh-t { font-size:16px; font-weight:500; padding:8px 24px 8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sh-list { display:flex; flex-direction:column; padding:0 8px 12px; max-height:70dvh; overflow:auto; }
+  .sh-sec { font-size:12px; font-weight:500; letter-spacing:.4px; color:var(--md-on-surface-variant); padding:12px 16px 4px; }
+  .sh-sec:empty { display:none; }
+  .sh-item { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:16px; min-height:52px; padding:6px 16px; border-radius:14px; cursor:pointer; font-size:15px; }
+  .sh-item:active { background:var(--md-secondary-container); }
+  .sh-item > .ms { font-size:22px; color:var(--md-on-surface-variant); width:24px; }
+  .sh-item.on { background:color-mix(in srgb, var(--md-primary) 12%, transparent); }
+  .sh-item.danger { color:var(--md-error); } .sh-item.danger > .ms { color:var(--md-error); }
+  .sh-l { flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; text-overflow:ellipsis; }
+  .sh-l .hint { margin-top:2px; }
+  .sh-ok { color:var(--md-primary) !important; }
+  /* full-screen task page */
+  #mPage { position:fixed; inset:0; z-index:40; overflow:auto; background:var(--md-surface); overscroll-behavior:contain; }
+  #mPage[hidden] { display:none; }
+  .m-paged { overflow:hidden; }
+  .m-pageh { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:8px; padding:8px 12px 8px 4px; background:var(--md-surface-container); }
+  .m-pageh button.icon { width:44px; height:44px; } .m-pageh .ms { font-size:22px; }
+  .m-tabs { flex:1; display:flex; }
+  #mTriHead .m-tabs { flex:1 1 100%; }
+  .m-tabs button { flex:1; justify-content:center; }
+  #mPageBody { padding:10px 10px calc(24px + env(safe-area-inset-bottom)); }
+  /* the shared task panel, phone-sized */
+  .mv .panel { padding:14px 12px; gap:12px; border-radius:16px; }
+  .mv .panel .ph { gap:10px; }
+  .mv .panel .ph .av { display:none; }
+  .mv .panel .ttl { font-size:18px; line-height:24px; }
+  .mv .p-grid, .mv .p-grid.split { display:flex; flex-direction:column; gap:12px; }
+  .mv .p-grid.split .p-email { position:static; }
+  .mv iframe.body, .mv .p-grid.split iframe.body { height:calc(100dvh - 300px); min-height:320px; resize:none; border-radius:10px; }
+  .mv .ptools { gap:6px; padding:6px 0; }
+  .mv .ptools .sep { display:none; }
+  .mv .ptools button { height:36px; padding:0 12px; font-size:13px; }
+  .mv .ptools select { margin-left:0; flex:1; min-width:120px; }
+  .mv .ctrls { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mv .ctrls label { flex-direction:column; align-items:stretch; }
+  .mv .ctrls select { width:100%; }
+  .mv .ctrls button { justify-content:center; }
+  .mv .panel input[type=text], .mv .panel textarea, .mv .panel select { font-size:16px; }
+  .mv .confirm { gap:8px; }
+  .mv[data-mtab=email] .panel .p-side > :not(.composer) { display:none; }
+  .mv[data-mtab=details] .panel .p-email { display:none; }
+  .mv #view .tri { display:block; }
+  .mv #triQ, .mv #triBar { display:none !important; }
+  .mv .tri .ptools { display:none; }
+  .mv #view .tri .card-msg { margin:24px 0; padding:32px 20px; }
+  /* reply: full screen editor */
+  .mv .composer:not([hidden]) { position:fixed; inset:0; z-index:60; margin:0; border-radius:0; overflow:auto; display:flex; flex-direction:column; gap:12px;
+    padding:12px 14px calc(16px + env(safe-area-inset-bottom)); background:var(--md-surface-container); }
+  .mv .composer .editor { flex:1; min-height:180px; font-size:16px; }
+  .mv .composer .after { display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+  .mv .composer .after .tabs { width:100%; }
+  .mv .composer .after .tabs button { flex:1; padding:0 6px; font-size:12px; }
+  .mv .composer .actions { position:sticky; bottom:0; background:var(--md-surface-container); padding-top:8px; margin-top:0; }
+  .mv .composer .actions button { flex:1; justify-content:center; }
 </style>
 </head>
 <body>
@@ -385,6 +531,7 @@
   <span class="spacer"></span>
   <span class="user" id="who"></span>
   <button id="btnNotify" class="icon" hidden title="Desktop notifications" aria-label="Desktop notifications"><span class="ms">notifications_off</span></button>
+  <button id="btnMobile" class="icon" hidden title="Switch to mobile view" aria-label="Switch to mobile view"><span class="ms">smartphone</span></button>
   <button id="btnSettings" class="tonal" hidden><span class="ms">edit_note</span>Signature and templates</button>
   <button id="btnSignOut" class="icon" title="Sign out" aria-label="Sign out" hidden><span class="ms">logout</span></button>
 </header>
@@ -539,7 +686,7 @@ const ic = (name, cls = 'sm') => `<span class="ms ${cls}">${name}</span>`;
 let msalApp, account;
 const state = {
   messages: [], loaded:false, lastSync:null,
-  view: matchMedia('(max-width:700px)').matches ? 'today' : 'table',   // phones open on Today
+  view: 'table',
   q: '', showSnoozed: false, quick: 'all',
   boardMode: (() => { try { return localStorage.getItem('flaggedFlow:boardMode') || 'priority'; } catch { return 'priority'; } })(),
   weekStart: mondayOf(new Date()), weekEvents: [],
@@ -1047,7 +1194,9 @@ async function putFile(path, html) {
 
 /* ---------- Shell + routing ---------- */
 function renderShell() {
+  if (state.mobile) return mShell();
   $('#who').textContent = account.name || account.username;
+  $('#btnMobile').hidden = false; $('#btnMobile').onclick = () => setLayout(true);
   $('#btnSettings').hidden = false; $('#btnSignOut').hidden = false; $('#btnNotify').hidden = !('Notification' in window); paintNotify(); $('#fabAdd').hidden = false;
   $('#app').innerHTML = `
     <div class="toolbar">
@@ -1073,6 +1222,7 @@ function setView(v) {
 }
 
 function renderMain() {
+  if (state.mobile) return mRender();
   if (!$('#view')) return;
   const todayCount = todayList().length, unsortedCount = state.messages.filter(m => !isSnoozed(m) && getStatus(m) === 'unsorted').length;
   $('#tabs').querySelectorAll('button').forEach(b => {
@@ -1516,6 +1666,7 @@ async function triKey(k) {
 }
 
 document.addEventListener('keydown', e => {
+  if (state.mobile) return;
   if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
   const t = e.target, typing = t.closest?.('input, textarea, select, [contenteditable=true]');
   if (typing) { if (e.key === 'Escape' && state.view === 'triage') t.blur(); return; }
@@ -1529,6 +1680,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Task panel (detail, notes, checklist, reply) ---------- */
 function openTask(id) {
+  if (state.mobile) return mOpenPage(id);
   const m = findMsg(id); if (!m) return;
   mountPanel($('#dlgTaskBody'), m, { inDialog: true });
   $('#dlgTask').showModal();
@@ -1646,6 +1798,10 @@ function mountPanel(root, m, opts = {}) {
       html{background:#fff;filter:invert(.88) hue-rotate(180deg)} img,video,picture,[style*="background-image"]{filter:invert(1) hue-rotate(180deg)}
       body{margin:0;font-family:Calibri,Arial,sans-serif;font-size:11pt} .msg{padding:14px 16px;border-bottom:6px solid #e5e7eb}
       .msg.me{background:#f1f5fb} .hd{font:13px Arial,sans-serif;color:#444;margin-bottom:10px} .hd b{color:#000} .to{font-size:12px;color:#777;margin-top:2px}
+      /* fit the email to the width available: no sideways scrolling or zooming */
+      body{overflow-wrap:break-word} img{max-width:100% !important;height:auto !important} table{max-width:100% !important} pre{white-space:pre-wrap}
+      ${state.mobile ? `.msg{padding:12px} table,tbody,tr,td,th{width:auto !important;min-width:0 !important} td,th{word-break:break-word}
+        *{max-width:100% !important;box-sizing:border-box} [style*="width"]{max-width:100% !important}` : ''}
     </style>${doc}`;
     if (getMeta(x).newReply) setTimeout(() => { const y = cur(); if (y && getMeta(y).newReply) patchTask(y, { meta: { newReply: null } }).catch(() => {}); }, 1500);
   };
@@ -1758,7 +1914,7 @@ function mountPanel(root, m, opts = {}) {
       btns.forEach(x => x.disabled = false);
       if (!done) return;
       if (args.after === 'keep') { ed.innerHTML = ''; comp.hidden = true; setTimeout(showBody, 2500); return; }
-      if (opts.inDialog) $('#dlgTask').close(); else remount();
+      if (opts.inDialog) $('#dlgTask').close(); else if (opts.page) mClosePage(); else remount();
     };
     if (a === 'doClose') run({ mode:'none', after: conf.dataset.close, archive: P.querySelector('[data-part=carch]').checked }, [b]);
     if (a === 'send') {
@@ -2083,6 +2239,403 @@ $('#btnNotify').onclick = async () => {
   paintNotify();
   new Notification('FlaggedFlow notifications are on', { body: 'You’ll get alerts for new replies, chases due and tasks becoming due while FlaggedFlow is open.' });
 };
+
+/* ======================= Mobile view ======================= */
+// A separate layout for phones. It shares every action, dialog and the task panel with the desktop view.
+// Phones start in it and laptops start in the desktop view; the menu switch is remembered on the device.
+const MV_KEY = 'flaggedFlow:layout';   // 'mobile' | 'desktop' | unset = pick by screen size
+state.mobile = (() => { let v = null; try { v = localStorage.getItem(MV_KEY); } catch {} return v ? v === 'mobile' : matchMedia('(max-width:760px)').matches; })();
+document.body.classList.toggle('mv', state.mobile);
+document.body.dataset.mtab = 'email';
+function setLayout(mobile) { try { localStorage.setItem(MV_KEY, mobile ? 'mobile' : 'desktop'); } catch {} location.reload(); }
+
+const M_TABS = [['table','Tasks','checklist'], ['today','Today','today'], ['triage','Triage','bolt'], ['board','Board','view_kanban'], ['week','Week','calendar_view_week']];
+const M_TONE = t => t && t !== 'grey' ? `style="color:var(--c-${t})"` : '';
+
+function mShell() {
+  document.body.classList.add('m-in');
+  $('#app').innerHTML = `
+    <div class="m-top"><span class="m-logo">${($('header h1 svg')?.outerHTML || '').replace(/ffi-/g, 'ffm-')}</span><h2 id="mTitle"></h2><span class="sp"></span>
+      <button class="icon" id="mSearchBtn" aria-label="Search"><span class="ms">search</span></button>
+      <button class="icon" id="mRefresh" aria-label="Refresh"><span class="ms">refresh</span></button>
+      <button class="icon" id="mMenu" aria-label="Menu"><span class="ms">more_vert</span></button></div>
+    <div class="m-search" id="mSearch" hidden><span class="ms">search</span><input type="search" id="mQ" placeholder="Search subject, sender or notes" autocomplete="off"><button class="icon" id="mQx" aria-label="Close search"><span class="ms">close</span></button></div>
+    <div id="mFilters"></div>
+    <div id="mTriHead"></div>
+    <div id="view"></div>
+    <div class="m-bar" id="mBar" hidden></div>
+    <nav class="m-nav" id="mNav">${M_TABS.map(([v, l, i]) => `<button data-v="${v}"><span class="m-ni"><span class="ms">${i}</span><span class="n" hidden></span></span><span class="m-nl">${l}</span></button>`).join('')}</nav>`;
+  $('#fabAdd').hidden = false;
+  $('#mNav').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v !== state.view) { state.mSelecting = false; state.table.selected.clear(); setView(b.dataset.v); } window.scrollTo(0, 0); };
+  $('#mSearchBtn').onclick = () => { const s = $('#mSearch'); s.hidden = !s.hidden; if (!s.hidden) $('#mQ').focus(); };
+  $('#mQ').oninput = e => { state.q = e.target.value; renderMain(); };
+  $('#mQx').onclick = () => { $('#mQ').value = ''; state.q = ''; $('#mSearch').hidden = true; renderMain(); };
+  $('#mRefresh').onclick = () => { toast('Refreshing…'); refresh(); };
+  $('#mMenu').onclick = mMenu;
+  $('#mFilters').onclick = e => {
+    const b = e.target.closest('[data-q]');
+    if (b) { state.quick = state.quick === b.dataset.q ? 'all' : b.dataset.q; renderMain(); return; }
+    if (e.target.closest('[data-snz]')) { state.showSnoozed = !state.showSnoozed; renderMain(); }
+  };
+  $('#mTriHead').onclick = e => {
+    const sc = e.target.closest('[data-sc]'); if (sc) { triStart(sc.dataset.sc); renderMain(); return; }
+    const t = e.target.closest('[data-t]'); if (t) { mSetTab(t.dataset.t); return; }
+    if (e.target.closest('[data-trq]')) mQueueSheet();
+  };
+  const V = $('#view');
+  V.onclick = mViewClick;
+  // Press and hold a task in Tasks to start selecting
+  let hold = null, held = false;
+  V.addEventListener('pointerdown', e => {
+    held = false; const c = e.target.closest('.m-card'); if (!c || state.view !== 'table') return;
+    hold = setTimeout(() => { held = true; state.mSelecting = true; state.table.selected.add(c.dataset.id); navigator.vibrate?.(20); renderMain(); }, 500);
+  });
+  ['pointerup', 'pointercancel', 'pointermove'].forEach(ev => V.addEventListener(ev, e => { if (ev !== 'pointermove' || Math.abs(e.movementX) + Math.abs(e.movementY) > 4) clearTimeout(hold); }));
+  V.addEventListener('contextmenu', e => { if (e.target.closest('.m-card')) e.preventDefault(); });
+  V.addEventListener('click', e => { if (held) { e.stopImmediatePropagation(); e.preventDefault(); held = false; } }, true);
+  // Swipe sideways in Triage to move between tasks
+  let sx = null, sy = 0;
+  V.addEventListener('touchstart', e => { sx = state.view === 'triage' && !e.target.closest('input, textarea, select, [contenteditable=true], .composer') ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+  V.addEventListener('touchend', e => {
+    if (sx == null || !state.tri || state.tri.finished) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { triMove(dx < 0 ? 1 : -1); window.scrollTo(0, 0); }
+  });
+  $('#mBar').onclick = mBarClick;
+}
+
+function mRender() {
+  if (!$('#mNav')) return;
+  if (state.mPage) { const pm = findMsg(state.mPage); if (!pm || (!state.mPageSnoozed && isSnoozed(pm))) return mClosePage(); }
+  const v = state.view;
+  $('#mTitle').textContent = M_TABS.find(t => t[0] === v)?.[1] || '';
+  const todayCount = todayList().length, unsortedCount = state.messages.filter(m => !isSnoozed(m) && getStatus(m) === 'unsorted').length;
+  $('#mNav').querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === v);
+    const n = b.querySelector('.n'), c = b.dataset.v === 'today' ? todayCount : b.dataset.v === 'triage' ? unsortedCount : 0;
+    n.hidden = !c; n.textContent = c; n.classList.toggle('blue', b.dataset.v === 'triage');
+  });
+  $('#mSearchBtn').hidden = v === 'triage';
+  if (v === 'triage') { $('#mSearch').hidden = true; }
+  const chips = $('#mFilters .m-chips'), sl = chips ? chips.scrollLeft : 0;
+  if (v === 'triage') $('#mFilters').innerHTML = '';
+  else {
+    const pool = state.messages.filter(m => !isSnoozed(m)), nSnoozed = state.messages.length - pool.length;
+    $('#mFilters').innerHTML = `<div class="m-chips">${Object.entries(QUICK).map(([k, q]) =>
+      `<button class="m-chip t-${q.tone}${state.quick === k ? ' on' : ''}" data-q="${k}"><span class="ms">${q.icon}</span>${q.label}<b>${pool.filter(q.fn).length}</b></button>`).join('')}
+      <button class="m-chip t-grey${state.showSnoozed ? ' on' : ''}" data-snz><span class="ms">snooze</span>Snoozed<b>${nSnoozed}</b></button></div>`;
+    $('#mFilters .m-chips').scrollLeft = sl;
+  }
+  if (v !== 'triage') $('#mTriHead').innerHTML = '';
+  if (!state.loaded) { $('#view').innerHTML = '<div class="empty">Loading…</div>'; mBarRender(); return; }
+  ({ table: mTasks, today: mToday, triage: mTriage, board: mBoard, week: mWeek })[v]();
+  mBarRender();
+}
+
+/* ---- Bottom sheet (choices) ---- */
+function mSheet(title, items) {
+  let d = $('#dlgSheet');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'dlgSheet'; d.className = 'sheet'; document.body.appendChild(d);
+    d.onclick = e => {
+      if (e.target === d) { d.close(); return; }
+      const b = e.target.closest('[data-i]'); if (!b) return;
+      const it = d._items[+b.dataset.i]; d.close(); it.act?.();
+    };
+  }
+  d._items = items;
+  d.innerHTML = `<div class="sh-grab"></div>${title ? `<div class="sh-t">${esc(title)}</div>` : ''}<div class="sh-list">${items.map((it, i) => it.section != null
+    ? `<div class="sh-sec">${esc(it.section)}</div>`
+    : `<button data-i="${i}" class="sh-item${it.on ? ' on' : ''}${it.danger ? ' danger' : ''}">${it.icon ? `<span class="ms" ${M_TONE(it.tone)}>${it.icon}</span>` : '<span></span>'}<span class="sh-l">${esc(it.label)}${it.hint ? `<span class="hint">${esc(it.hint)}</span>` : ''}</span>${it.on ? '<span class="ms sh-ok">check</span>' : ''}</button>`).join('')}</div>`;
+  d.showModal();
+}
+
+function mMenu() {
+  mSheet(account?.name || account?.username || 'FlaggedFlow', [
+    { icon:'edit_note', label:'Signature and templates', act: () => $('#btnSettings').click() },
+    { icon:'tune', label:'App setup', hint:'Copy a setup link for another device', act: () => { $('#btnSettings').click(); setTimeout(() => $('#setupWhere')?.scrollIntoView({ block:'center' }), 150); } },
+    ...('Notification' in window ? [{ icon: notifyEnabled() ? 'notifications_active' : 'notifications_off', label: notifyEnabled() ? 'Turn off notifications' : 'Turn on notifications', hint:'Only while FlaggedFlow is open', act: () => $('#btnNotify').click() }] : []),
+    { icon:'desktop_windows', label:'Switch to desktop view', act: () => setLayout(false) },
+    { icon:'logout', label:'Sign out', danger:true, act: () => $('#btnSignOut').click() },
+    { section: state.lastSync ? 'Updated ' + fmtTime(state.lastSync) : '' },
+  ]);
+}
+
+/* ---- Task page (full screen) ---- */
+function mSetTab(t) {
+  document.body.dataset.mtab = t;
+  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  window.scrollTo(0, 0); $('#mPage')?.scrollTo(0, 0);
+}
+const mTabsHtml = () => `<div class="tabs seg m-tabs"><button data-t="email">${ic('mail', '')}Email</button><button data-t="details">${ic('tune', '')}Details</button></div>`;
+function mOpenPage(id) {
+  const m = findMsg(id); if (!m) return;
+  let pg = $('#mPage');
+  if (!pg) {
+    pg = document.createElement('div'); pg.id = 'mPage'; pg.hidden = true; document.body.appendChild(pg);
+    pg.innerHTML = `<div class="m-pageh"><button class="icon" id="mBack" aria-label="Back"><span class="ms">arrow_back</span></button>${mTabsHtml()}</div><div id="mPageBody"></div>`;
+    $('#mBack').onclick = () => mClosePage();
+    pg.querySelector('.m-tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) mSetTab(b.dataset.t); };
+  }
+  state.mPage = id; state.mPageSnoozed = isSnoozed(m);
+  mountPanel($('#mPageBody'), m, { page: true });
+  pg.hidden = false; document.body.classList.add('m-paged');
+  mSetTab('email');
+  history.pushState({ mpage: 1 }, '');
+}
+function mClosePage(fromHistory) {
+  if (!state.mPage) return;
+  state.mPage = null;
+  $('#mPage').hidden = true; $('#mPageBody').innerHTML = ''; document.body.classList.remove('m-paged');
+  if (!fromHistory && history.state?.mpage) history.back();
+  mSetTab('email');
+  renderMain();
+}
+window.addEventListener('popstate', () => {
+  if (!state.mobile) return;
+  const open = document.querySelector('dialog[open]');
+  if (open) { open.close(); if (state.mPage) history.pushState({ mpage: 1 }, ''); return; }
+  if (state.mPage) mClosePage(true);
+});
+
+/* ---- Click handling for all mobile tabs ---- */
+function mViewClick(e) {
+  if (e.target.closest('.panel')) return;            // the task panel handles its own clicks
+  const g = sel => e.target.closest(sel);
+  let b;
+  if ((b = g('[data-move]'))) return mMoveSheet(findMsg(b.dataset.move));
+  if ((b = g('[data-sched]'))) return mSchedule(findMsg(b.dataset.sched));
+  if ((b = g('[data-slot]'))) return mSlotSheet(findMsg(b.dataset.slot));
+  if ((b = g('[data-sec]'))) { state.mCollapsed[b.dataset.sec] = !state.mCollapsed[b.dataset.sec]; return renderMain(); }
+  if ((b = g('[data-bm]'))) { state.boardMode = b.dataset.bm; try { localStorage.setItem('flaggedFlow:boardMode', state.boardMode); } catch {} return renderMain(); }
+  if ((b = g('[data-wk]'))) {
+    state.weekStart = +b.dataset.wk === 0 ? mondayOf(new Date()) : addDays(state.weekStart, 7 * b.dataset.wk); state.mDay = null;
+    return loadWeek().then(renderMain).catch(err => toast('Couldn’t load calendar: ' + err.message, true));
+  }
+  if ((b = g('[data-day]'))) { state.mDay = b.dataset.day; return renderMain(); }
+  if (g('#mSort')) return mSortSheet();
+  if (g('#mSelect')) { state.mSelecting = true; return renderMain(); }
+  if ((b = g('[data-id]'))) {
+    const id = b.dataset.id, t = state.table;
+    if (state.view === 'table' && state.mSelecting) { t.selected.has(id) ? t.selected.delete(id) : t.selected.add(id); if (!t.selected.size) state.mSelecting = false; return renderMain(); }
+    openTask(id);
+  }
+}
+
+/* ---- Tasks ---- */
+state.mCollapsed = {};
+function mTasks() {
+  const t = state.table, col = TCOLS.find(c => c.key === t.sort);
+  let list = visible();
+  list = t.sort === 'priority' ? sorted(list) : [...list].sort((a, b) => (col.val(a) > col.val(b) ? 1 : col.val(a) < col.val(b) ? -1 : 0));
+  if (t.dir < 0) list.reverse();
+  [...t.selected].forEach(id => { if (!list.some(m => m.id === id)) t.selected.delete(id); });
+  state.mList = list.map(m => m.id);
+  const card = m => {
+    const on = t.selected.has(m.id);
+    return `<div class="m-card${state.mSelecting ? ' selecting' : ''}${on ? ' picked' : ''}" data-id="${esc(m.id)}">${state.mSelecting ? `<span class="ms m-chk">${on ? 'check_circle' : 'radio_button_unchecked'}</span>` : ''}${cardHtml(m, on ? 'sel' : '', { status:true, due:true })}</div>`;
+  };
+  let body;
+  if (t.group === 'none') body = list.map(card).join('');
+  else {
+    const groups = new Map();
+    list.forEach(m => { const k = GROUPS[t.group].key(m); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); });
+    const keys = [...groups.keys()];
+    if (t.group === 'from') keys.sort((a, b) => groups.get(b).length - groups.get(a).length || a.localeCompare(b));
+    body = keys.map(k => `<h4 class="m-h">${esc(k)} · ${groups.get(k).length}</h4>` + groups.get(k).map(card).join('')).join('');
+  }
+  $('#view').innerHTML = `
+    <div class="m-rowh"><span class="hint">${list.length} task${list.length === 1 ? '' : 's'}</span><span class="sp"></span>
+      <button class="text" id="mSort">${ic('sort', '')}${esc(col.label)} ${t.dir > 0 ? '▲' : '▼'}${t.group !== 'none' ? ' · ' + esc(GROUPS[t.group].label) : ''}</button>
+      ${state.mSelecting ? '' : `<button class="text" id="mSelect">${ic('checklist_rtl', '')}Select</button>`}</div>
+    ${list.length ? body : `<div class="empty">${emptyMsg()}</div>`}
+    ${list.length && !state.mSelecting ? '<p class="hint m-tip">Press and hold a task to select several.</p>' : ''}`;
+}
+function mSortSheet() {
+  const t = state.table;
+  mSheet('Sort and group', [
+    { section:'Sort by' },
+    ...TCOLS.map(c => ({ icon: t.sort === c.key ? (t.dir > 0 ? 'arrow_upward' : 'arrow_downward') : 'sort', label: c.key === 'subject' ? 'Task name' : c.label,
+      hint: t.sort === c.key ? 'Tap again to reverse' : '', on: t.sort === c.key,
+      act: () => { if (t.sort === c.key) t.dir *= -1; else { t.sort = c.key; t.dir = 1; } renderMain(); } })),
+    { section:'Group by' },
+    ...Object.entries(GROUPS).map(([k, gr]) => ({ icon:'segment', label: gr.label, on: t.group === k, act: () => { t.group = k; renderMain(); } })),
+  ]);
+}
+async function mBulk(fn, label) {
+  const t = state.table, ms = [...t.selected].map(findMsg).filter(Boolean);
+  let ok = 0;
+  for (const m of ms) { try { await fn(m); ok++; } catch {} }
+  toast(`${label}: ${ok} of ${ms.length} done`, ok < ms.length);
+  t.selected.clear(); state.mSelecting = false; renderMain();
+}
+function mBulkSheet(k) {
+  const t = state.table, n = t.selected.size;
+  if (k === 'pri') mSheet(`Priority for ${n} task${n === 1 ? '' : 's'}`, [1, 2, 3, 0].map(p => ({ icon:'flag', tone: PRI_TONE[p], label: p ? PRI[p].label : 'No priority', act: () => mBulk(m => setPriority(m, p), 'Priority set') })));
+  if (k === 'eff') mSheet(`Effort for ${n} task${n === 1 ? '' : 's'}`, [1, 2, 3, 0].map(x => ({ icon: x ? EFFORT[x].icon : 'help', tone: x ? EFFORT[x].tone : '', label: x ? EFFORT[x].label : 'Not set', act: () => mBulk(m => setEffort(m, x), 'Effort set') })));
+  if (k === 'wait') mSheet('Waiting on', [
+    { icon:'hourglass_top', tone:'purple', label:'Mark as waiting on…', hint:'Optionally set a chase date', act: () => openWait([...t.selected], () => { t.selected.clear(); state.mSelecting = false; renderMain(); }) },
+    { icon:'hourglass_disabled', label:'Clear waiting on', act: () => mBulk(m => setWaiting(m, false), 'Updated') },
+  ]);
+  if (k === 'snz') mSheet('Snooze', [
+    ...[['tomorrow', 'Tomorrow 8am'], ['monday', 'Next Monday 8am'], ['week', 'In a week']].map(([v, l]) => ({ icon:'snooze', label: l, act: () => mBulk(m => patchTask(m, { meta:{ snoozeUntil: snoozeDate(v).toISOString() } }), 'Snoozed') })),
+    ...(state.showSnoozed ? [{ icon:'alarm_off', label:'Unsnooze', act: () => mBulk(m => patchTask(m, { meta:{ snoozeUntil:null } }), 'Unsnoozed') }] : []),
+  ]);
+  if (k === 'done' && confirm(`Mark ${n} task(s) complete and move them to Archive without replying?`))
+    mBulk(m => completeTask(m, { mode:'none', after:'complete', archive:true, quiet:true }), 'Completed and archived');
+  if (k === 'unflag' && confirm(`Unflag ${n} task(s)? The emails stay where they are.`))
+    mBulk(m => completeTask(m, { mode:'none', after:'unflag', archive:false, quiet:true }), 'Unflagged');
+}
+
+/* ---- Today ---- */
+function mToday() {
+  const list = todayList(), over = list.filter(m => dueClass(getDue(m)) === 'over'), rest = list.filter(m => !over.includes(m));
+  $('#view').innerHTML = list.length
+    ? (over.length ? `<h4 class="m-h over">Overdue · ${over.length}</h4>${over.map(m => cardHtml(m, '', { due:true, status:true })).join('')}` : '')
+      + (rest.length ? `<h4 class="m-h tod">Today · ${rest.length}</h4>${rest.map(m => cardHtml(m, '', { due:true, status:true })).join('')}` : '')
+    : `<div class="empty">${state.q || state.showSnoozed ? emptyMsg() : 'Nothing due today. Give a task a due date and it shows up here.'}</div>`;
+}
+
+/* ---- Board ---- */
+function mBoard() {
+  const list = sorted(visible()), mode = state.boardMode, cols = BOARD_MODES[mode].cols();
+  $('#view').innerHTML = `
+    <div class="m-rowh"><div class="tabs seg">${Object.entries(BOARD_MODES).map(([k, b]) => `<button data-bm="${k}" class="${mode === k ? 'on' : ''}">${b.label}</button>`).join('')}</div></div>
+    <p class="hint m-tip" style="margin-top:0">Tap ${ic('swap_horiz')} on a task to move it${mode === 'due' ? '. A booked calendar slot moves with it.' : '.'}</p>
+    ${cols.map(c => {
+      const items = list.filter(c.fn), key = mode + ':' + c.key, shut = state.mCollapsed[key];
+      return `<section class="m-col t-${c.tone}"><button class="m-colh" data-sec="${key}"><span class="ch-ic">${ic(c.icon, '')}</span><span>${c.label}</span><span class="cnt">${items.length}</span><span class="ms">${shut ? 'expand_more' : 'expand_less'}</span></button>
+        ${shut ? '' : items.map(m => `<div class="m-cw">${cardHtml(m, '', { due: mode === 'due' })}<button class="icon m-move" data-move="${esc(m.id)}" aria-label="Move"><span class="ms">swap_horiz</span></button></div>`).join('') || '<div class="hint m-none">Nothing here</div>'}</section>`;
+    }).join('')}`;
+}
+function mMoveSheet(m) {
+  if (!m) return;
+  const mode = state.boardMode, cols = BOARD_MODES[mode].cols().filter(c => !c.nodrop);
+  const err = e => toast('Couldn’t update: ' + e.message, true);
+  mSheet(`Move “${taskTitle(m)}”`, [
+    ...cols.map(c => ({ icon: c.icon, tone: c.tone, label: c.label, on: c.fn(m),
+      act: () => (mode === 'priority' ? setPriority(m, +c.key) : mode === 'effort' ? setEffort(m, +c.key) : setDueDate(m, dropDate(c.key))).catch(err) })),
+    ...(mode === 'due' ? [{ icon:'edit_calendar', label:'Pick a date and time…', act: () => openDue(m, null) }] : []),
+  ]);
+}
+
+/* ---- Week ---- */
+function mWeek() {
+  const days = [0, 1, 2, 3, 4].map(i => addDays(state.weekStart, i)), todayKey = ymd(new Date());
+  if (!days.some(d => ymd(d) === state.mDay)) state.mDay = days.some(d => ymd(d) === todayKey) ? todayKey : ymd(days[0]);
+  const byEvent = {}, byChase = {};
+  state.messages.forEach(m => { const x = getMeta(m); if (x.eventId) byEvent[x.eventId] = m; if (x.chaseEventId) byChase[x.chaseEventId] = m; });
+  const vis = new Set(visible().map(m => m.id)), q = state.q.trim();
+  const timed = key => state.weekEvents.filter(ev => !ev.isAllDay && ev.start.dateTime.slice(0, 10) === key);
+  const key = state.mDay;
+  const allDay = state.weekEvents.filter(ev => ev.isAllDay && ev.start.dateTime.slice(0, 10) <= key && ev.end.dateTime.slice(0, 10) > key);
+  const evs = timed(key).sort((a, b) => a.start.dateTime.localeCompare(b.start.dateTime));
+  const row = ev => {
+    const s = parseLocal(ev.start.dateTime), en = parseLocal(ev.end.dateTime), when = `<span class="m-when">${fmtTime(s)}<br><span class="hint">${fmtTime(en)}</span></span>`;
+    const m = byEvent[ev.id];
+    if (m) { if (q && !vis.has(m.id)) return ''; return `<div class="m-ev task t-${PRI_TONE[getPri(m)] === 'grey' ? 'blue' : PRI_TONE[getPri(m)]}">${when}<span class="m-evt" data-id="${esc(m.id)}">${ic('push_pin')} ${esc(taskTitle(m))}</span><button class="icon" data-slot="${esc(m.id)}" aria-label="Change slot"><span class="ms">more_vert</span></button></div>`; }
+    const cm = byChase[ev.id];
+    if (cm) return `<div class="m-ev chase">${when}<span class="m-evt" data-id="${esc(cm.id)}">${ic('alarm')} Chase: ${esc(taskTitle(cm))}</span></div>`;
+    return `<div class="m-ev mtg">${when}<span class="m-evt">${esc(ev.subject)}</span></div>`;
+  };
+  const unscheduled = sorted(visible()).filter(m => !getMeta(m).eventId);
+  $('#view').innerHTML = `
+    <div class="m-rowh m-weekbar"><button class="icon" data-wk="-1" aria-label="Previous week"><span class="ms">chevron_left</span></button>
+      <b>Week of ${fmtDay(state.weekStart)}</b>
+      <button class="icon" data-wk="1" aria-label="Next week"><span class="ms">chevron_right</span></button><span class="sp"></span><button class="text" data-wk="0">This week</button></div>
+    <div class="m-days">${days.map(d => { const k = ymd(d), n = timed(k).length;
+      return `<button data-day="${k}" class="${k === key ? 'on' : ''}${k === todayKey ? ' now' : ''}"><span>${d.toLocaleDateString('en-GB', { weekday:'short' })}</span><b>${d.getDate()}</b><i>${n ? '•'.repeat(Math.min(n, 3)) : ''}</i></button>`; }).join('')}</div>
+    <div class="m-agenda">
+      ${allDay.map(ev => `<div class="m-ev allday"><span class="m-when">All day</span><span class="m-evt">${esc(ev.subject)}</span></div>`).join('')}
+      ${evs.map(row).join('') || (allDay.length ? '' : '<div class="hint m-none">Nothing in your calendar this day.</div>')}
+    </div>
+    <h4 class="m-h">Unscheduled · ${unscheduled.length}</h4>
+    <p class="hint m-tip" style="margin-top:0">Tap ${ic('event_available')} to book a task into ${fmtDay(new Date(key + 'T00:00:00'))}.</p>
+    ${unscheduled.map(m => `<div class="m-cw">${cardHtml(m, '', { due:true })}<button class="icon m-move" data-sched="${esc(m.id)}" aria-label="Schedule"><span class="ms">event_available</span></button></div>`).join('') || `<div class="empty">${emptyMsg()}</div>`}`;
+}
+function mSchedule(m) {
+  if (!m) return;
+  openDue(m, null);
+  const cur = getDue(m), t = cur && (cur.getHours() || cur.getMinutes()) ? toLocalInput(cur).slice(11) : '09:00';
+  $('#dueWhen').value = `${state.mDay}T${t}`;
+  $('#dueCal').checked = true;
+}
+function mSlotSheet(m) {
+  if (!m) return;
+  mSheet(taskTitle(m), [
+    { icon:'open_in_new', label:'Open task', act: () => openTask(m.id) },
+    { icon:'schedule', label:'Change time…', act: () => openDue(m, null) },
+    { icon:'event_busy', label:'Remove from calendar', hint:'The task stays flagged', danger:true,
+      act: () => removeEvent(m).then(loadWeek).then(renderMain).catch(e => toast('Couldn’t update calendar: ' + e.message, true)) },
+  ]);
+}
+
+/* ---- Triage ---- */
+function mTriage() {
+  renderTriage();                                    // same queue and task panel as the desktop
+  const T = state.tri, doneN = T.ids.filter(triDone).length, leftN = T.ids.length - doneN;
+  const pct = T.ids.length ? Math.round(doneN / T.ids.length * 100) : 100, has = !!$('#triPanel .panel');
+  $('#mTriHead').innerHTML = `
+    <div class="m-rowh"><div class="tabs seg"><button data-sc="unsorted" class="${state.triScope === 'unsorted' ? 'on' : ''}">Unsorted</button><button data-sc="all" class="${state.triScope === 'all' ? 'on' : ''}">All tasks</button></div>
+      <span class="sp"></span><button class="text" data-trq>${ic('format_list_bulleted', '')}${leftN} left</button></div>
+    <div class="prog"><span style="width:${pct}%"></span></div>${has ? '<p class="hint m-tip" style="margin:-2px 0 6px">Swipe sideways to move between tasks</p>' : ''}
+    ${has ? `<div class="m-rowh">${mTabsHtml()}</div>` : ''}`;
+  $('#mTriHead').querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === document.body.dataset.mtab));
+}
+function mQueueSheet() {
+  const T = state.tri; if (!T) return;
+  const rows = T.ids.map((id, k) => [id, k]).filter(([id, k]) => k === T.i || !triDone(id));
+  mSheet(`${state.triScope === 'all' ? 'All tasks' : 'Unsorted'} · ${rows.length} to go`, rows.map(([id, k]) => ({
+    icon: k === T.i ? 'arrow_right' : 'mail', label: taskTitle(findMsg(id)), hint: fromName(findMsg(id)), on: k === T.i,
+    act: () => { if (triAlive(T.ids[k])) { T.i = k; T.finished = false; renderMain(); window.scrollTo(0, 0); } } })));
+}
+function mTriKey(k) {
+  if (k === 'e' || k === 'l') mSetTab('details');
+  triKey(k);
+}
+function mTriSheet(name) {
+  const T = state.tri, m = T && triAlive(T.ids[T.i]) ? findMsg(T.ids[T.i]) : null; if (!m) return;
+  const groups = name === 'Plan' ? ['Plan', 'More'] : [name];
+  const items = [];
+  for (const gn of groups) {
+    const g = TRI_KEYS.find(x => x.group === gn);
+    if (groups.length > 1) items.push({ section: gn === 'More' ? 'More' : 'Plan' });
+    g.keys.filter(([k]) => k !== 'Escape').forEach(([k, label, tone]) => items.push({
+      icon: { 1:'flag', 2:'flag', 3:'flag', 0:'outlined_flag', 7:'bolt', 8:'speed', 9:'psychology', d:'event', w:'hourglass_top', s:'snooze', S:'edit_calendar',
+              c:'task_alt', u:'outlined_flag', r:'reply', a:'reply_all', e:'sticky_note_2', l:'checklist', o:'open_in_new' }[k] || 'chevron_right',
+      tone: (tone || '').replace('t-', ''), label,
+      on: (gn === 'Priority' && +k === getPri(m)) || (gn === 'Effort' && +k - 6 === getEffort(m)),
+      act: () => mTriKey(k) }));
+  }
+  mSheet(name === 'Close' ? 'Finish this task' : name, items);
+}
+
+/* ---- Bottom action bar (Triage actions, or bulk actions while selecting) ---- */
+function mBarRender() {
+  const bar = $('#mBar'); let html = '';
+  if (state.view === 'triage' && $('#triPanel .panel')) {
+    const tb = (attr, icon, label, cls = '') => `<button ${attr} class="${cls}"><span class="ms">${icon}</span><span>${label}</span></button>`;
+    html = tb('data-tk="k"', 'chevron_left', 'Prev') + tb('data-ts="Priority"', 'flag', 'Priority') + tb('data-ts="Effort"', 'bolt', 'Effort')
+      + tb('data-ts="Plan"', 'event', 'Plan') + tb('data-ts="Close"', 'task_alt', 'Finish') + tb('data-ts="Reply"', 'reply', 'Reply') + tb('data-tk="j"', 'chevron_right', 'Next', 'pri');
+  } else if (state.view === 'table' && state.mSelecting) {
+    const n = state.table.selected.size;
+    html = `<div class="m-bulkh"><button class="icon" data-bk="exit" aria-label="Stop selecting"><span class="ms">close</span></button><b>${n} selected</b><span class="sp"></span><button class="text" data-bk="all">Select all</button></div>
+      <div class="m-bulkb">${[['pri', 'flag', 'Priority'], ['eff', 'bolt', 'Effort'], ['wait', 'hourglass_top', 'Waiting'], ['snz', 'snooze', 'Snooze'], ['done', 'task_alt', 'Complete'], ['unflag', 'outlined_flag', 'Unflag']]
+        .map(([k, i, l]) => `<button data-bk="${k}"${n ? '' : ' disabled'}><span class="ms">${i}</span><span>${l}</span></button>`).join('')}</div>`;
+  }
+  bar.innerHTML = html; bar.hidden = !html; bar.className = 'm-bar' + (state.mSelecting && state.view === 'table' ? ' bulk' : '');
+  $('#fabAdd').hidden = !!html;
+  document.body.classList.toggle('m-hasbar', !!html);
+}
+function mBarClick(e) {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.tk) { triKey(b.dataset.tk); window.scrollTo(0, 0); return; }
+  if (b.dataset.ts) return mTriSheet(b.dataset.ts);
+  const k = b.dataset.bk; if (!k) return;
+  if (k === 'exit') { state.table.selected.clear(); state.mSelecting = false; return renderMain(); }
+  if (k === 'all') { (state.mList || []).forEach(id => state.table.selected.add(id)); return renderMain(); }
+  mBulkSheet(k);
+}
 
 function renderSetup(err) {
   const here = APP_URL;
