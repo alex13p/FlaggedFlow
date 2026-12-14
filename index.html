@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlaggedFlow</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cdefs%3E%3ClinearGradient id=%22G%22 x1=%220%22 y1=%221%22 x2=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%236d28d9%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%23a855f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e879f9%22/%3E%3C/linearGradient%3E%3Cmask id=%22M%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%22-960%22 width=%22960%22 height=%22960%22%3E%3Crect x=%220%22 y=%22-960%22 width=%22960%22 height=%22960%22 fill=%22%23fff%22/%3E%3Cpath fill=%22%23000%22 transform=%22translate(480 -390) scale(0.42) translate(-500 460)%22 d=%22M260-429v279q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-620q0-12.75 8.63-21.38Q217.25-800 230-800h289q10.5 0 18.75 6.5T548-776l14 62h208q12.75 0 21.38 8.62Q800-696.75 800-684v310q0 12.75-8.62 21.37Q782.75-344 770-344H568q-10.5 0-18.75-6T539-367l-14-62H260Z%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath fill=%22url(%23G)%22 mask=%22url(%23M)%22 d=%22M160-400q0-116 71.5-225T428-811q17-11 34.5-.5T480-780v72q0 34 23.5 57t57.5 23q18 0 33.5-7.5T622-658q8-9 18-12.5t19 2.5q66 45 103.5 116T800-400q0 95-49 171.5T622-113C565-82 395-82 338-113q-80-39-129-115.5T160-400Z%22/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+<style>
+  /* Material Design 3 colour scheme (dark), generated from the school navy (#1f3a5f) */
+  :root {
+    --md-primary:#3e5f90;--md-on-primary:#ffffff;--md-primary-container:#d5e3ff;--md-on-primary-container:#244777;
+    --md-secondary:#555f71;--md-on-secondary:#ffffff;--md-secondary-container:#d9e3f8;--md-on-secondary-container:#3d4758;
+    --md-tertiary:#6e5676;--md-tertiary-container:#f8d8fe;--md-on-tertiary-container:#553e5d;
+    --md-error:#ba1a1a;--md-on-error:#ffffff;--md-error-container:#ffdad6;--md-on-error-container:#93000a;
+    --md-surface:#f9f9ff;--md-on-surface:#191c20;--md-on-surface-variant:#43474e;
+    --md-surface-container-lowest:#ffffff;--md-surface-container-low:#f3f3fa;--md-surface-container:#ededf4;--md-surface-container-high:#e7e8ee;--md-surface-container-highest:#e1e2e9;
+    --md-outline:#74777f;--md-outline-variant:#c4c6cf;--md-inverse-surface:#2e3035;--md-inverse-on-surface:#f0f0f7;--md-inverse-primary:#a7c8ff;
+    --md-warn:#8b5000;--md-warn-container:#ffdcbe;--md-on-warn-container:#6a3c00;
+    --p1:var(--md-error); --p2:#c77700; --p3:var(--md-primary);
+    --elev-1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);
+    --elev-2:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);
+    --elev-3:0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);
+    --hour:44px;
+    color-scheme: light;
+  }
+  :root {
+    --md-primary:#a7c8ff;--md-on-primary:#03305f;--md-primary-container:#244777;--md-on-primary-container:#d5e3ff;
+    --md-secondary:#bdc7dc;--md-on-secondary:#273141;--md-secondary-container:#3d4758;--md-on-secondary-container:#d9e3f8;
+    --md-tertiary:#dbbde2;--md-tertiary-container:#553e5d;--md-on-tertiary-container:#f8d8fe;
+    --md-error:#ffb4ab;--md-on-error:#690005;--md-error-container:#93000a;--md-on-error-container:#ffdad6;
+    --md-surface:#111318;--md-on-surface:#e1e2e9;--md-on-surface-variant:#c4c6cf;
+    --md-surface-container-lowest:#0c0e13;--md-surface-container-low:#191c20;--md-surface-container:#1d2024;--md-surface-container-high:#282a2f;--md-surface-container-highest:#32353a;
+    --md-outline:#8e9199;--md-outline-variant:#43474e;--md-inverse-surface:#e1e2e9;--md-inverse-on-surface:#2e3035;--md-inverse-primary:#3e5f90;
+    --md-warn:#ffb870;--md-warn-container:#6a3c00;--md-on-warn-container:#ffdcbe;
+    --p2:#ffb870;
+    color-scheme: dark;
+  }
+
+  /* Accent tones for badges, avatars and tinted surfaces */
+  :root {
+    --c-red-bg:#5c1d1d; --c-red:#ffb4ab; --c-amber-bg:#573a0c; --c-amber:#ffcf8f; --c-blue-bg:#1f3d66; --c-blue:#bcd6ff;
+    --c-green-bg:#1b4a2b; --c-green:#a6e6b5; --c-teal-bg:#0c4848; --c-teal:#8fe6e3; --c-purple-bg:#45305a; --c-purple:#e2c4ff;
+    --c-pink-bg:#5c2342; --c-pink:#ffb6d3; --c-grey-bg:#353a44; --c-grey:#cfd6e4;
+  }
+  .t-red{--tone-bg:var(--c-red-bg);--tone:var(--c-red)} .t-amber{--tone-bg:var(--c-amber-bg);--tone:var(--c-amber)} .t-blue{--tone-bg:var(--c-blue-bg);--tone:var(--c-blue)}
+  .t-green{--tone-bg:var(--c-green-bg);--tone:var(--c-green)} .t-teal{--tone-bg:var(--c-teal-bg);--tone:var(--c-teal)} .t-purple{--tone-bg:var(--c-purple-bg);--tone:var(--c-purple)}
+  .t-pink{--tone-bg:var(--c-pink-bg);--tone:var(--c-pink)} .t-grey{--tone-bg:var(--c-grey-bg);--tone:var(--c-grey)}
+  .bdg { display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:11px; font-size:11.5px; line-height:22px; font-weight:500; letter-spacing:.2px;
+         background:var(--tone-bg); color:var(--tone); white-space:nowrap; }
+  .bdg .ms { font-size:14px; }
+  .bdg.solid { background:var(--tone); color:#1a1c20; }
+  .av { flex:none; display:inline-grid; place-items:center; border-radius:50%; font-weight:500; background:var(--tone-bg); color:var(--tone); }
+  .logo-svg { display:block; flex:none; }
+  .logo { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,#4f86f7 0%,#9b6cf6 55%,#e86aa8 100%); }
+  .logo .ms { color:#fff !important; font-size:22px !important; }
+
+  /* Stat tiles / quick filters */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(135px,1fr)); gap:12px; margin-bottom:18px; }
+  .stat { all:unset; box-sizing:border-box; cursor:pointer; border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:12px;
+          background:color-mix(in srgb, var(--tone-bg) 70%, var(--md-surface-container-low)); color:var(--md-on-surface); transition:transform .12s, box-shadow .12s, outline-color .12s; outline:2px solid transparent; }
+  .stat:hover { transform:translateY(-2px); box-shadow:var(--elev-2); }
+  .stat.on { outline-color:var(--tone); }
+  .stat .si { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--tone); color:#1a1c20; flex:none; }
+  .stat .si .ms { font-size:22px; }
+  .stat b { display:block; font-size:24px; line-height:28px; font-weight:500; color:var(--tone); }
+  .stat span.l { font-size:12px; color:var(--md-on-surface-variant); }
+  .fbar { display:flex; align-items:center; gap:8px; margin:-6px 0 14px; }
+
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:400 14px/20px Roboto, "Segoe UI", system-ui, sans-serif; letter-spacing:.25px; background:var(--md-surface); color:var(--md-on-surface); }
+  a { color:var(--md-primary); }
+  .ms { font-family:'Material Symbols Outlined'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; vertical-align:middle; -webkit-font-feature-settings:'liga'; font-feature-settings:'liga'; user-select:none; }
+  .ms.sm { font-size:16px; } .ms.fill { font-variation-settings:'FILL' 1; }
+
+  /* Top app bar */
+  header { background:var(--md-surface-container); color:var(--md-on-surface); height:64px; padding:0 8px 0 20px; display:flex; align-items:center; gap:8px; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:22px; line-height:28px; margin:0; font-weight:400; display:flex; align-items:center; gap:10px; }
+  header h1 .ms { color:var(--md-primary); font-size:26px; }
+  header .spacer { flex:1; }
+  header .user { color:var(--md-on-surface-variant); font-size:14px; margin-right:8px; }
+  main { max-width:1440px; margin:0 auto; padding:16px 24px 32px; }
+
+  /* Buttons (M3: outlined default, filled .primary, tonal .tonal, text .text, icon .icon) */
+  button, .btn { position:relative; overflow:hidden; font:500 14px/20px Roboto, sans-serif; letter-spacing:.1px; height:40px; padding:0 20px; border-radius:20px;
+    border:1px solid var(--md-outline); background:transparent; color:var(--md-primary); cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; transition:box-shadow .15s; }
+  button::after, .btn::after { content:''; position:absolute; inset:0; background:currentColor; opacity:0; transition:opacity .15s; pointer-events:none; }
+  button:hover::after, .btn:hover::after { opacity:.08; } button:active::after { opacity:.12; }
+  button:focus-visible, .btn:focus-visible { outline:3px solid var(--md-secondary); outline-offset:2px; }
+  button.primary { background:var(--md-primary); color:var(--md-on-primary); border-color:transparent; }
+  button.primary:hover { box-shadow:var(--elev-1); }
+  button.tonal { background:var(--md-secondary-container); color:var(--md-on-secondary-container); border-color:transparent; }
+  button.text { border-color:transparent; padding:0 12px; }
+  button.icon { width:40px; padding:0; border-color:transparent; color:var(--md-on-surface-variant); }
+  button.danger { color:var(--md-error); }
+  button:disabled { opacity:.38; cursor:default; box-shadow:none; }
+  button:disabled::after { display:none; }
+  button .ms { font-size:18px; }
+
+  /* Text fields + selects (M3 outlined) */
+  select, input[type=text], input[type=datetime-local], textarea { font:400 14px/20px Roboto, sans-serif; color:var(--md-on-surface); background:transparent;
+    border:1px solid var(--md-outline); border-radius:4px; padding:8px 12px; min-height:40px; outline:none; }
+  select:hover, input:hover, textarea:hover { border-color:var(--md-on-surface); }
+  select:focus, input:focus, textarea:focus { border:2px solid var(--md-primary); padding:7px 11px; }
+  select { padding-right:28px; appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%2374777f' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 6px center; }
+  select option { background:var(--md-surface-container); color:var(--md-on-surface); }
+  input[type=checkbox], input[type=radio] { accent-color:var(--md-primary); width:18px; height:18px; margin:0; }
+  .hint { font-size:12px; line-height:16px; letter-spacing:.4px; color:var(--md-on-surface-variant); }
+  code { background:var(--md-surface-container-high); border-radius:4px; padding:0 4px; }
+
+  /* Toolbar: segmented button, search bar, filter chip */
+  .toolbar { display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+  .tabs { display:flex; border:1px solid var(--md-outline); border-radius:20px; overflow:hidden; height:40px; }
+  .tabs button { border:none; border-radius:0; height:38px; padding:0 16px; color:var(--md-on-surface); }
+  .tabs button + button { border-left:1px solid var(--md-outline); }
+  .tabs button.on { background:var(--md-secondary-container); color:var(--md-on-secondary-container); }
+  .tabs .n { font-size:12px; font-weight:500; background:var(--md-error); color:var(--md-on-error); border-radius:8px; padding:0 5px; min-width:16px; line-height:16px; }
+  .search { display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; border-radius:24px; background:var(--md-surface-container-high); color:var(--md-on-surface-variant); flex:0 1 340px; }
+  .search input { border:none !important; background:transparent; padding:0 !important; min-height:0; flex:1; }
+  .chip { height:32px; padding:0 16px; border-radius:8px; border:1px solid var(--md-outline-variant); color:var(--md-on-surface-variant); }
+  .chip.on { background:var(--md-secondary-container); color:var(--md-on-secondary-container); border-color:transparent; }
+  .status { margin-left:auto; color:var(--md-on-surface-variant); font-size:12px; }
+  .empty, .card-msg { background:var(--md-surface-container-low); border-radius:16px; padding:48px; text-align:center; color:var(--md-on-surface-variant); }
+  .card-msg { max-width:520px; margin:64px auto; color:var(--md-on-surface); background:var(--md-surface-container-low); box-shadow:var(--elev-1); }
+  .card-msg h2 { font-size:24px; line-height:32px; font-weight:400; margin:0 0 12px; }
+  .setup { text-align:left; display:flex; flex-direction:column; gap:14px; }
+  .setup h2 { text-align:center; }
+  .setup details { font-size:13px; line-height:20px; color:var(--md-on-surface-variant); }
+  .setup details summary { cursor:pointer; color:var(--md-primary); font-weight:500; }
+  .setup ol { padding-left:20px; margin:8px 0 0; }
+  .setup code { word-break:break-all; }
+  .err { color:var(--md-error, #ffb4ab); font-size:13px; }
+
+  /* Task cards (M3 elevated card, priority shown as leading stripe) */
+  .card { background:var(--md-surface-container-lowest); border-radius:12px; padding:12px 14px 12px 16px; margin-bottom:8px; cursor:pointer; box-shadow:var(--elev-1); position:relative; overflow:hidden; transition:box-shadow .15s; }
+  .card:hover { box-shadow:var(--elev-2); }
+  .card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:transparent; }
+  .card.sel { outline:2px solid var(--md-primary); outline-offset:-2px; }
+  .card.nop { --tone-bg:transparent; --tone:transparent; }
+  .ct { font-size:14px; line-height:20px; font-weight:500; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .cm { font-size:12px; line-height:16px; letter-spacing:.4px; color:var(--md-on-surface-variant); margin-top:4px; display:flex; gap:4px 10px; flex-wrap:wrap; align-items:center; }
+  .cm span { display:inline-flex; align-items:center; gap:3px; }
+  .over { color:var(--md-error) !important; font-weight:500; } .today { color:var(--md-warn) !important; font-weight:500; }
+  .dragging { opacity:.4; }
+  .drop { background:var(--md-primary-container) !important; }
+
+  /* Board */
+  .board { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; align-items:start; }
+  .col { background:var(--md-surface-container); border-radius:16px; padding:12px; min-height:220px; transition:background .15s; }
+  .ch { font-size:14px; line-height:20px; font-weight:500; color:var(--md-on-surface); margin:0 4px 12px; display:flex; justify-content:space-between; align-items:center; }
+  .ch .cnt { font-size:12px; color:var(--md-on-surface-variant); background:var(--md-surface-container-highest); border-radius:10px; padding:0 8px; line-height:20px; }
+
+  /* Week planner */
+  .weekbar { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  .weekbar b { font-size:16px; font-weight:500; margin:0 8px; }
+  .week { display:grid; grid-template-columns:260px minmax(0,1fr); gap:16px; align-items:start; }
+  .wgrid { display:grid; grid-template-columns:48px repeat(5, minmax(0,1fr)); background:var(--md-surface-container-lowest); border-radius:16px; overflow:hidden; box-shadow:var(--elev-1); }
+  .dh { padding:10px 8px; font-size:12px; font-weight:500; letter-spacing:.5px; color:var(--md-on-surface-variant); border-bottom:1px solid var(--md-outline-variant); border-left:1px solid var(--md-outline-variant); min-height:42px; }
+  .dh.now { color:var(--md-primary); }
+  .dh.now .dn { background:var(--md-primary); color:var(--md-on-primary); border-radius:12px; padding:2px 8px; }
+  .dh .ad { font-weight:400; font-size:11px; margin-top:4px; background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); border-radius:4px; padding:1px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hours div { font-size:11px; color:var(--md-on-surface-variant); text-align:right; padding-right:6px; transform:translateY(-7px); }
+  .day { position:relative; border-left:1px solid var(--md-outline-variant);
+         background:repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--hour) - 1px), var(--md-surface-container-high) calc(var(--hour) - 1px), var(--md-surface-container-high) var(--hour)); }
+  .blk { position:absolute; left:3px; right:3px; border-radius:8px; padding:3px 8px; font-size:12px; line-height:16px; overflow:hidden; }
+  .blk.chasebk { background:var(--c-amber-bg); color:var(--c-amber); border-left:3px solid var(--c-amber); cursor:pointer; z-index:2; display:flex; align-items:center; gap:4px; }
+  .blk.mtg { background:var(--md-surface-container-highest); color:var(--md-on-surface-variant); }
+  .blk.task { background:var(--md-primary-container); color:var(--md-on-primary-container); cursor:grab; z-index:2; font-weight:500; box-shadow:var(--elev-1); border-left:4px solid var(--md-primary); }
+  .blk.task.p1 { border-left-color:var(--p1); } .blk.task.p2 { border-left-color:var(--p2); } .blk.task.p3 { border-left-color:var(--p3); }
+
+  /* Table (M3 data table) */
+  .tbl { width:100%; border-collapse:separate; border-spacing:0; background:var(--md-surface-container-lowest); border-radius:16px; overflow:hidden; box-shadow:var(--elev-1); }
+  .tbl th { text-align:left; font-size:12px; letter-spacing:.5px; color:var(--md-on-surface-variant); font-weight:500; height:48px; padding:0 12px; border-bottom:1px solid var(--md-outline-variant); cursor:pointer; user-select:none; white-space:nowrap; }
+  .tbl th:hover { color:var(--md-on-surface); }
+  .tbl td { height:52px; padding:0 12px; border-bottom:1px solid var(--md-outline-variant); vertical-align:middle; }
+  .tbl tbody tr:hover td { background:color-mix(in srgb, var(--md-on-surface) 4%, transparent); }
+  .tbl tr:last-child td { border-bottom:none; }
+  .tbl tr.grp td { height:40px; background:var(--md-surface-container); font-weight:500; font-size:12px; letter-spacing:.5px; color:var(--md-on-surface-variant); }
+  .tbl td.subj { font-weight:500; cursor:pointer; max-width:380px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tbl select { min-height:32px; padding:4px 26px 4px 10px; font-size:13px; }
+  .tbl select:focus { padding:3px 25px 3px 9px; }
+  .bulk { display:flex; gap:12px; align-items:center; background:var(--md-secondary-container); color:var(--md-on-secondary-container); border-radius:16px; padding:8px 12px 8px 20px; margin-bottom:12px; flex-wrap:wrap; }
+  .bulk select { min-height:36px; border-color:var(--md-on-secondary-container); color:inherit; }
+
+  /* Today */
+  .todayv { display:grid; grid-template-columns:340px minmax(0,1fr); gap:16px; align-items:start; }
+  .todayv .list h4 { font-size:14px; font-weight:500; color:var(--md-on-surface-variant); margin:8px 4px 10px; }
+
+  /* Task panel */
+  .panel { background:var(--md-surface-container-low); border-radius:16px; padding:20px 24px; display:flex; flex-direction:column; gap:16px; }
+  dialog .panel { padding:0; background:transparent; }
+  .panel .ttl { font-size:22px; line-height:28px; font-weight:400; }
+  .ttlrow { display:flex; align-items:center; gap:4px; } .ttlrow .ttl { flex:1; min-width:0; }
+  .ttl-in { width:100%; font-size:20px !important; line-height:28px; }
+  .ctrls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .ctrls label { font-size:12px; color:var(--md-on-surface-variant); display:flex; align-items:center; gap:6px; }
+  .panel h4 { margin:0 0 8px; font-size:14px; line-height:20px; font-weight:500; color:var(--md-primary); display:flex; align-items:center; gap:8px; }
+  .panel h4 button { height:32px; padding:0 12px; }
+  .panel textarea { width:100%; min-height:72px; resize:vertical; }
+  .cl-item { display:flex; align-items:center; gap:12px; min-height:40px; padding:0 4px; border-radius:8px; }
+  .cl-item:hover { background:color-mix(in srgb, var(--md-on-surface) 6%, transparent); }
+  .cl-item > span { flex:1; }
+  .cl-item.done > span { text-decoration:line-through; color:var(--md-on-surface-variant); }
+  .cl-item button { height:32px; width:32px; padding:0; border:none; color:var(--md-on-surface-variant); }
+  .cl-add { width:100%; margin-top:4px; }
+  .newrep { color:var(--md-primary); font-weight:500; }
+  .tbl .newrep { font-size:12px; margin-left:6px; }
+  .banner.info { background:var(--md-primary-container); color:var(--md-on-primary-container); }
+  .banner { font-size:14px; padding:10px 16px; border-radius:12px; background:var(--md-warn-container); color:var(--md-on-warn-container); display:flex; align-items:center; gap:8px; }
+  iframe.body { width:100%; height:380px; border:1px solid var(--md-outline-variant); border-radius:12px; background:#1e1e1e; resize:vertical; }
+  .editor { min-height:120px; max-height:320px; overflow:auto; border:1px solid var(--md-outline); border-radius:4px; padding:12px; outline:none; font-family:Aptos, Calibri, Arial, sans-serif; font-size:11pt; background:var(--md-surface-container-lowest); color:var(--md-on-surface); }
+  .editor:hover { border-color:var(--md-on-surface); }
+  .editor:focus { border:2px solid var(--md-primary); padding:11px; }
+  .sigprev { border:1px dashed var(--md-outline-variant); border-radius:8px; padding:8px 12px; opacity:.75; font-family:Aptos, Calibri, Arial, sans-serif; font-size:10pt; max-height:120px; overflow:auto; margin-top:8px; }
+  .row { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px; }
+
+  /* Dialogs (M3: 28px radius, surface-container-high) */
+  dialog { border:none; border-radius:28px; padding:0; width:min(560px, 94vw); background:var(--md-surface-container-high); color:var(--md-on-surface); box-shadow:var(--elev-3); }
+  dialog.wide { width:min(920px, 96vw); }
+  #dlgTask { width:min(1400px, 97vw); }
+  .p-grid { display:flex; flex-direction:column; gap:16px; }
+  .p-side { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .p-grid.split { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:24px; align-items:start; }
+  .p-grid.split .p-email { position:sticky; top:0; }
+  .p-grid.split iframe.body { height:calc(76vh - 120px); min-height:420px; }
+  @media (max-width:1000px) { .p-grid.split { grid-template-columns:1fr; } .p-grid.split .p-email { position:static; } }
+  dialog::backdrop { background:rgba(0,0,0,.32); }
+  .dlg-h { padding:24px 24px 16px; font-size:24px; line-height:32px; font-weight:400; display:flex; align-items:center; }
+  .dlg-h .x { margin-left:auto; }
+  .dlg-b { padding:0 24px 8px; display:flex; flex-direction:column; gap:16px; max-height:76vh; overflow:auto; }
+  .dlg-f { padding:16px 24px 24px; display:flex; gap:8px; justify-content:flex-end; }
+  .dlg-f .left { margin-right:auto; }
+  dialog .editor { background:var(--md-surface-container-highest); }
+  dialog h3 { font-size:16px; line-height:24px; font-weight:500; margin:8px 0 0; }
+  label.rowl { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--md-on-surface-variant); }
+  label.inline { display:flex; gap:10px; align-items:center; font-size:14px; }
+  .tpl-row { display:flex; align-items:center; gap:8px; min-height:56px; border-bottom:1px solid var(--md-outline-variant); }
+  .tpl-row b { flex:1; font-weight:400; font-size:16px; }
+
+  /* Snackbar */
+  #toast { position:fixed; bottom:24px; left:24px; background:var(--md-inverse-surface); color:var(--md-inverse-on-surface); padding:14px 16px; min-width:288px; border-radius:4px; font-size:14px; box-shadow:var(--elev-3);
+           opacity:0; transform:translateY(8px); transition:opacity .2s, transform .2s; pointer-events:none; max-width:min(560px, 90vw); z-index:50; }
+  #toast.show { opacity:1; transform:none; }
+  #toast.err { background:var(--md-error-container); color:var(--md-on-error-container); }
+  /* Colourful card + board styling */
+  .card { background:color-mix(in srgb, var(--tone-bg, transparent) 40%, var(--md-surface-container-high)); box-shadow:0 1px 3px rgba(0,0,0,.35); padding:10px 12px 10px 16px; }
+  .card::before { background:var(--tone, transparent) !important; }
+  .card:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.4); }
+  .card { transition:transform .12s, box-shadow .12s; }
+  .c-top { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--md-on-surface-variant); margin-bottom:6px; }
+  .c-top .c-from { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .c-top .c-age { font-size:11px; }
+  .c-badges { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .c-badges:empty { display:none; }
+  .col { background:color-mix(in srgb, var(--tone-bg) 30%, var(--md-surface-container-low)); border-top:3px solid var(--tone); }
+  .ch { gap:8px; justify-content:flex-start; }
+  .ch .ch-ic { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:var(--tone); color:#1a1c20; }
+  .ch .ch-ic .ms { font-size:18px; }
+  .ch .cnt { margin-left:auto; background:var(--tone-bg); color:var(--tone); font-weight:500; }
+  .tabs button.on { background:var(--md-primary-container); color:var(--md-on-primary-container); }
+  .tbl td.subj { max-width:420px; }
+  .tbl td.subj .bdg { margin-left:8px; vertical-align:middle; }
+  .tbl .who { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  select.sel-chip { background-color:var(--tone-bg); color:var(--tone); border:none !important; border-radius:16px; min-height:30px; font-weight:500; padding:4px 26px 4px 12px !important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23c4c6cf' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); }
+  select.sel-chip:focus { outline:2px solid var(--tone); }
+  .blk.task { background:var(--tone-bg, var(--md-primary-container)); color:var(--tone, var(--md-on-primary-container)); border-left-color:var(--tone, var(--md-primary)) !important; }
+  .todayv .list h4.over { color:var(--c-red); } .todayv .list h4.tod { color:var(--c-amber); }
+  .ptools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:8px 0; border-top:1px solid var(--md-outline-variant); border-bottom:1px solid var(--md-outline-variant); }
+  .ptools .sep { width:1px; height:24px; background:var(--md-outline-variant); margin:0 4px; }
+  .ptools button.on { background:var(--md-primary-container); color:var(--md-on-primary-container); border-color:transparent; }
+  .ptools select { margin-left:auto; }
+  .confirm { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; background:var(--md-secondary-container); color:var(--md-on-secondary-container); }
+  .confirm .ctext { display:flex; align-items:center; gap:6px; }
+  .confirm .sp, .composer .sp { flex:1; }
+  .composer { background:var(--md-surface-container-high); border-radius:16px; padding:14px; outline:1px solid var(--md-primary); }
+  .composer h4 select { min-height:32px; font-size:13px; color:var(--md-on-surface); }
+  .after { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  .tabs.seg { height:36px; } .tabs.seg button { height:34px; padding:0 12px; font-size:13px; }
+  .tbl tr.sub td { height:34px; border-bottom:none; }
+  .tbl tr.sub + tr:not(.sub) td { border-top:1px solid var(--md-outline-variant); }
+  .tbl tr.sub:hover td { background:color-mix(in srgb, var(--md-on-surface) 3%, transparent); }
+  .subitem { display:flex; align-items:center; gap:10px; padding-left:8px; font-size:13px; color:var(--md-on-surface); cursor:pointer; }
+  .subitem .branch { color:var(--md-outline); }
+  .subitem input { width:16px; height:16px; }
+  .tbl tr.sub.done .subitem > span:last-child { text-decoration:line-through; color:var(--md-on-surface-variant); }
+  .notes-ic { cursor:help; }
+  #tip { position:fixed; z-index:60; background:var(--c-amber-bg); color:var(--c-amber); border:1px solid color-mix(in srgb, var(--c-amber) 40%, transparent);
+         border-radius:12px; padding:10px 12px; font-size:13px; line-height:18px; white-space:pre-wrap; box-shadow:var(--elev-3); pointer-events:none; }
+  .chase { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--md-on-surface-variant); }
+  .chase input { min-height:34px; padding:4px 8px; }
+  input[type=date], input[type=time] { font:400 14px/20px Roboto, sans-serif; color:var(--md-on-surface); background:transparent; border:1px solid var(--md-outline); border-radius:4px; padding:8px 10px; min-height:40px; color-scheme:dark; }
+  .banner .sp { flex:1; }
+  .banner button { height:32px; padding:0 12px; }
+  .banner.due { background:var(--c-amber); color:#2a1800; }
+  .banner.due button.text { color:#2a1800; }
+  kbd { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 5px; border-radius:5px; font:500 11px/1 Roboto, sans-serif;
+        background:var(--md-surface-container-highest); color:var(--md-on-surface); border:1px solid var(--md-outline); border-bottom-width:2px; }
+  button.primary kbd { background:rgba(255,255,255,.35); border-color:rgba(0,0,0,.25); color:var(--md-on-primary); }
+  .tabs .n.blue { background:var(--md-primary); color:var(--md-on-primary); }
+  .tri { display:grid; grid-template-columns:280px minmax(0,1fr); gap:16px; align-items:start; }
+  .tri-q { background:var(--md-surface-container-low); border-radius:16px; padding:14px; position:sticky; top:80px; display:flex; flex-direction:column; gap:10px; max-height:calc(100vh - 100px); }
+  .tq-h { display:flex; justify-content:space-between; align-items:baseline; }
+  .prog { height:6px; border-radius:3px; background:var(--md-surface-container-highest); overflow:hidden; }
+  .prog span { display:block; height:100%; background:linear-gradient(90deg,#4f86f7,#9b6cf6,#e86aa8); transition:width .3s; }
+  .tq-list { overflow:auto; display:flex; flex-direction:column; gap:2px; margin:0 -6px; padding:0 6px; }
+  .tq { display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:10px; cursor:pointer; font-size:13px; }
+  .tq:hover { background:color-mix(in srgb, var(--md-on-surface) 6%, transparent); }
+  .tq.cur { background:var(--md-primary-container); color:var(--md-on-primary-container); }
+  .tq .tq-t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tq.done .tq-t { color:var(--md-on-surface-variant); }
+  .tq.gone { opacity:.45; cursor:default; } .tq.gone .tq-t { text-decoration:line-through; }
+  .tq-ok { color:var(--c-green); }
+  .tri-bar { background:var(--md-surface-container); border-radius:16px; padding:12px 14px; margin-bottom:14px; display:flex; flex-direction:column; gap:12px; position:sticky; top:72px; z-index:3; box-shadow:var(--elev-2); }
+  .tb-nav { display:flex; align-items:center; gap:12px; } .tb-nav .hint { flex:1; text-align:center; font-size:13px; }
+  .tb-groups { display:flex; flex-wrap:wrap; gap:10px 18px; }
+  .tb-g { display:flex; align-items:center; gap:8px; }
+  .tb-l { font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:var(--md-on-surface-variant); }
+  .tb-k { display:flex; gap:6px; flex-wrap:wrap; }
+  .tb-k button { height:34px; padding:0 12px 0 6px; font-size:13px; gap:7px; color:var(--md-on-surface); }
+  .tb-k button.kchip { background:var(--tone-bg); color:var(--tone); border-color:transparent; }
+  .tb-k button.on { outline:2px solid var(--tone, var(--md-primary)); }
+  .tri .ptools { display:none; }
+  .fab { position:fixed; right:24px; bottom:24px; z-index:20; height:56px; padding:0 20px; border-radius:16px; border:none; font-size:15px; gap:10px;
+         background:linear-gradient(135deg,#4f86f7,#9b6cf6); color:#fff; box-shadow:var(--elev-3); }
+  .fab .ms { font-size:22px; } .fab kbd { background:rgba(255,255,255,.25); border-color:rgba(255,255,255,.35); color:#fff; }
+  #dlgQuick textarea { width:100%; resize:vertical; }
+  main { padding-bottom:96px !important; }
+  .ph { display:flex; gap:14px; align-items:flex-start; }
+  .ph .phm { flex:1; min-width:0; }
+  @media (max-width:1100px) { .stats { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  @media (max-width:900px) { .board, .todayv, .week { grid-template-columns:1fr; } main { padding:12px; } }
+
+  /* ---------- Phones ---------- */
+  @media (max-width:900px) {
+    .board { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+    .board > .col { flex:0 0 min(85%, 340px); scroll-snap-align:start; }
+    .tri { grid-template-columns:1fr; }
+    .tri-q { position:static; max-height:40vh; }
+    .tri-bar { top:64px; }
+    .tbl { display:block; overflow-x:auto; }
+  }
+  @media (max-width:700px) {
+    header { padding:0 4px 0 12px; height:56px; }
+    header h1 { font-size:20px; }
+    header .user { display:none; }
+    #btnSettings { font-size:0; gap:0; padding:0 10px; min-width:40px; }
+    #btnSettings .ms { font-size:22px; }
+    main { padding:12px 12px 96px !important; }
+    .toolbar { gap:8px; margin-bottom:12px; }
+    #tabs { width:100%; overflow-x:auto; scrollbar-width:none; }
+    #tabs::-webkit-scrollbar { display:none; }
+    #tabs button { flex:none; padding:0 12px; }
+    .toolbar .search { flex:1 1 100%; order:2; }
+    .stats { display:flex; overflow-x:auto; gap:8px; margin-bottom:12px; scrollbar-width:none; }
+    .stats::-webkit-scrollbar { display:none; }
+    .stat { flex:none; padding:8px 12px 8px 8px; gap:8px; border-radius:12px; }
+    .stat .si { width:32px; height:32px; border-radius:10px; }
+    .stat .si .ms { font-size:18px; }
+    .stat b { font-size:18px; line-height:22px; }
+    .stat span.l { white-space:nowrap; }
+    .fab { right:16px; bottom:16px; }
+    .fab kbd { display:none; }
+    .tri-bar { top:56px; }
+    dialog { max-width:calc(100vw - 16px); }
+    .dlg-h { padding:16px 16px 12px; font-size:20px; }
+    .dlg-b { padding:0 16px 8px; }
+    .dlg-f { padding:12px 16px 16px; flex-wrap:wrap; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><svg class="logo-svg" width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><defs><linearGradient id="ffi-G" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6d28d9"/><stop offset=".6" stop-color="#a855f7"/><stop offset="1" stop-color="#e879f9"/></linearGradient><mask id="ffi-M" maskUnits="userSpaceOnUse" x="0" y="-960" width="960" height="960"><rect x="0" y="-960" width="960" height="960" fill="#fff"/><path fill="#000" transform="translate(480 -390) scale(0.42) translate(-500 460)" d="M260-429v279q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-620q0-12.75 8.63-21.38Q217.25-800 230-800h289q10.5 0 18.75 6.5T548-776l14 62h208q12.75 0 21.38 8.62Q800-696.75 800-684v310q0 12.75-8.62 21.37Q782.75-344 770-344H568q-10.5 0-18.75-6T539-367l-14-62H260Z"/></mask></defs><path fill="url(#ffi-G)" mask="url(#ffi-M)" d="M160-400q0-116 71.5-225T428-811q17-11 34.5-.5T480-780v72q0 34 23.5 57t57.5 23q18 0 33.5-7.5T622-658q8-9 18-12.5t19 2.5q66 45 103.5 116T800-400q0 95-49 171.5T622-113C565-82 395-82 338-113q-80-39-129-115.5T160-400Z"/></svg>FlaggedFlow</h1>
+  <span class="spacer"></span>
+  <span class="user" id="who"></span>
+  <button id="btnNotify" class="icon" hidden title="Desktop notifications" aria-label="Desktop notifications"><span class="ms">notifications_off</span></button>
+  <button id="btnSettings" class="tonal" hidden><span class="ms">edit_note</span>Signature and templates</button>
+  <button id="btnSignOut" class="icon" title="Sign out" aria-label="Sign out" hidden><span class="ms">logout</span></button>
+</header>
+<main id="app"></main>
+
+<!-- Task detail (used by Board, Week and Table) -->
+<dialog id="dlgTask" class="wide">
+  <div class="dlg-h">Task <button class="x icon" id="taskClose" aria-label="Close"><span class="ms">close</span></button></div>
+  <div class="dlg-b" id="dlgTaskBody"></div>
+</dialog>
+
+<!-- Due date -->
+<dialog id="dlgDue">
+  <div class="dlg-h">Due date</div>
+  <div class="dlg-b">
+    <label class="rowl">Due<input type="datetime-local" id="dueWhen"></label>
+    <label class="inline"><input type="checkbox" id="dueCal" checked> Add a time slot to my Outlook calendar</label>
+    <label class="rowl">Time slot length
+      <select id="dueLen"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select>
+    </label>
+  </div>
+  <div class="dlg-f">
+    <button class="left text danger" id="dueClear">Clear due date</button>
+    <button class="text" id="dueCancel">Cancel</button>
+    <button class="primary" id="dueSave">Save</button>
+  </div>
+</dialog>
+
+<!-- Snooze -->
+<dialog id="dlgSnooze">
+  <div class="dlg-h">Snooze until</div>
+  <div class="dlg-b"><input type="datetime-local" id="snoozeWhen"><div class="hint">The task is hidden from every view until then.</div></div>
+  <div class="dlg-f"><button class="text" id="snoozeCancel">Cancel</button><button class="primary" id="snoozeSave">Snooze</button></div>
+</dialog>
+
+<!-- Signature + templates -->
+<dialog id="dlgSettings" class="wide">
+  <div class="dlg-h">Signature and reply templates <button class="x icon" id="setClose" aria-label="Close"><span class="ms">close</span></button></div>
+  <div class="dlg-b">
+    <div class="hint" id="storeWhere"></div>
+    <h3 style="margin:4px 0 0;font-size:14px">Signature</h3>
+    <div class="hint">Paste your signature from Outlook. Images only show if they're hosted on the web.</div>
+    <div class="editor" id="sigEditor" contenteditable="true"></div>
+    <div class="actions"><button class="primary" id="sigSave">Save signature</button></div>
+    <h3 style="margin:8px 0 0;font-size:14px">Reply templates</h3>
+    <div class="hint">Use <code>{name}</code> to insert the sender's first name.</div>
+    <div id="tplList"></div>
+    <input type="text" id="tplName" placeholder="Template name, e.g. Done">
+    <div class="editor" id="tplEditor" contenteditable="true"></div>
+    <div class="actions"><button class="text" id="tplNew">Clear</button><button class="primary" id="tplSave">Save template</button></div>
+    <h3 style="margin:8px 0 0;font-size:14px">App setup</h3>
+    <div class="hint" id="setupWhere"></div>
+    <div class="actions"><button class="text" id="setupCopy">Copy setup link</button><button class="text danger" id="setupReset">Change setup</button></div>
+  </div>
+</dialog>
+
+<!-- Quick add -->
+<dialog id="dlgQuick">
+  <div class="dlg-h">New task</div>
+  <div class="dlg-b">
+    <label class="rowl">What needs doing?<input type="text" id="qTitle" placeholder="Book the room for Thursday's meeting"></label>
+    <label class="rowl">Details (optional)<textarea id="qBody" rows="3" placeholder="Anything useful to remember"></textarea></label>
+    <label class="rowl">Checklist (optional, one item per line)<textarea id="qList" rows="3" placeholder="Check renewal price&#10;Raise PO with Debbie"></textarea></label>
+    <div class="row">
+      <label class="rowl">Effort<select id="qEff"><option value="0">Not set</option><option value="1">Quick win</option><option value="2">Moderate</option><option value="3">Complex</option></select></label>
+      <label class="rowl">Priority<select id="qPri"><option value="0">No priority</option><option value="1">High</option><option value="2">Medium</option><option value="3">Low</option></select></label>
+      <label class="rowl">Due (optional)<input type="datetime-local" id="qDue"></label>
+    </div>
+    <label class="inline"><input type="checkbox" id="qCal"> Book a 30-minute slot in the Flagged calendar at the due time</label>
+    <div class="hint">Saved as a flagged item in a “Quick tasks” mail folder, so it also shows in Outlook.</div>
+  </div>
+  <div class="dlg-f"><button class="text" id="qCancel">Cancel</button><button class="primary" id="qSave">Add task</button></div>
+</dialog>
+<button class="fab" id="fabAdd" hidden title="New task (N)"><span class="ms">add_task</span>New task <kbd>N</kbd></button>
+
+<!-- Waiting on / chase date -->
+<dialog id="dlgWait">
+  <div class="dlg-h">Waiting on</div>
+  <div class="dlg-b">
+    <label class="rowl">Chase on (optional)<span class="row"><input type="date" id="waitDate"><input type="time" id="waitTime"></span></label>
+    <div class="hint">Leave the time blank to use the current time. When the date passes, the task shows “Chase due” and appears in Today.</div>
+  </div>
+  <div class="dlg-f"><button class="text left danger" id="waitClear">No chase date</button><button class="text" id="waitCancel">Cancel</button><button class="primary" id="waitSave">Save</button></div>
+</dialog>
+
+<div id="toast"></div>
+<div id="tip" hidden></div>
+
+<script src="config.js"></script>
+<script>
+/* ===================== CONFIG — fill these in ===================== */
+// clientId and tenantId come from config.js if there is one (a local copy run with the PowerShell server),
+// otherwise from this device: entered on the setup screen or from a setup link (#client=…&tenant=…), never sent anywhere.
+const CONFIG = {
+  clientId: '', tenantId: '',
+  timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/London',
+  pollSeconds: 60,                // how often to check for newly flagged emails
+  dayStart: 7, dayEnd: 19,        // hours shown in the week planner
+  defaultSlot: 30,                // minutes, when dragging an unscheduled task onto the planner
+  chaseReminders: true,           // put chase dates in your Outlook calendar so Outlook reminds you
+};
+const SETUP_KEY = 'flaggedFlow:setup';
+const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const TENANT_RE = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[a-z0-9-]+(\.[a-z0-9-]+)+)$/i;
+const CONFIG_FROM_FILE = !!(window.FLAGGEDFLOW_CONFIG?.clientId && !String(window.FLAGGEDFLOW_CONFIG.clientId).startsWith('YOUR'));
+const loadSetup = () => { try { return JSON.parse(localStorage.getItem(SETUP_KEY) || 'null'); } catch { return null; } };
+function saveSetup(clientId, tenantId) {
+  clientId = String(clientId || '').trim(); tenantId = String(tenantId || '').trim().toLowerCase();
+  if (!GUID_RE.test(clientId)) throw new Error('The client ID should look like 12345678-abcd-1234-abcd-1234567890ab.');
+  if (!TENANT_RE.test(tenantId)) throw new Error('The tenant ID should be a GUID or a domain such as contoso.onmicrosoft.com.');
+  localStorage.setItem(SETUP_KEY, JSON.stringify({ clientId, tenantId }));
+  return { clientId, tenantId };
+}
+// A setup link puts the IDs after "#", which browsers never send to the web server.
+(function takeSetupLink() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.has('client') || !h.has('tenant') || h.has('code') || h.has('error')) return;
+  try { saveSetup(h.get('client'), h.get('tenant')); window.__setupFromLink = true; }
+  catch (e) { window.__setupLinkError = e.message; }
+  history.replaceState(null, '', location.pathname + location.search);
+})();
+Object.assign(CONFIG, CONFIG_FROM_FILE ? window.FLAGGEDFLOW_CONFIG : (loadSetup() || {}));
+const APP_URL = location.origin + location.pathname.replace(/index\.html$/i, '');   // same address with or without index.html
+const setupLink = () => `${APP_URL}#client=${encodeURIComponent(CONFIG.clientId)}&tenant=${encodeURIComponent(CONFIG.tenantId)}`;
+/* ================================================================= */
+
+const GRAPH = 'https://graph.microsoft.com/v1.0';
+const SCOPES = ['User.Read','Mail.ReadWrite','Mail.Send','Calendars.ReadWrite','MailboxSettings.ReadWrite','Files.ReadWrite.AppFolder'];
+// Hidden property on each email: notes, checklist, calendar link, waiting/snooze dates
+const PROP = 'String {7c5e3b2a-91d4-4f6e-a8b3-2d6f0c9e1a47} Name FlaggedTasksMeta';
+// Hidden property on each calendar slot and chase reminder: the ID of the task's email, so any device can tidy up
+const EV_PROP = 'String {7c5e3b2a-91d4-4f6e-a8b3-2d6f0c9e1a47} Name FlaggedFlowTaskId';
+const linkTo = (m, ev) => ({ ...ev, singleValueExtendedProperties: [{ id: EV_PROP, value: m.id }] });
+const PRI = {
+  1: { name:'Priority 1 - High',   label:'High',   color:'preset0' },
+  2: { name:'Priority 2 - Medium', label:'Medium', color:'preset1' },
+  3: { name:'Priority 3 - Low',    label:'Low',    color:'preset7' },
+};
+// Status is worked out automatically: Waiting on (set by you) > In progress (anything done to it) > Unsorted
+const STATUS = [
+  { key:'unsorted', label:'Unsorted' },
+  { key:'progress', label:'In progress' },
+  { key:'waiting',  label:'Waiting on', cat:'Status: Waiting', color:'preset3' },
+];
+const WAIT_CAT = 'Status: Waiting';
+const STATUS_CATS = [WAIT_CAT, 'Status: This week', 'Status: Today'];   // last two are from an earlier version and get tidied away
+const OUR_CATS = [...Object.values(PRI).map(p => p.name), ...STATUS_CATS];
+const VIEWS = { triage:'Triage', board:'Board', week:'Week', table:'Table', today:'Today' };
+const VIEW_ICONS = { triage:'bolt', board:'view_kanban', week:'calendar_view_week', table:'table_rows', today:'today' };
+const ic = (name, cls = 'sm') => `<span class="ms ${cls}">${name}</span>`;
+
+let msalApp, account;
+const state = {
+  messages: [], loaded:false, lastSync:null,
+  view: matchMedia('(max-width:700px)').matches ? 'today' : 'table',   // phones open on Today
+  q: '', showSnoozed: false, quick: 'all',
+  boardMode: (() => { try { return localStorage.getItem('flaggedFlow:boardMode') || 'priority'; } catch { return 'priority'; } })(),
+  weekStart: mondayOf(new Date()), weekEvents: [],
+  table: { sort:'priority', dir:1, group:'none', selected:new Set() },
+  todaySel: null, todayMounted: null,
+  me: '', skipFolders: new Set(), tracking: false, calId: null, handled: new Set(), cleaning: false,
+  signature: '', templates: [], store: 'onedrive',
+  dueFor: null, snoozeFor: null, editingTpl: null,
+};
+
+/* ---------- small helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc = encodeURIComponent;
+const pad = n => String(n).padStart(2, '0');
+function startOfDay(d) { const x = new Date(d); x.setHours(0,0,0,0); return x; }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function mondayOf(d) { const x = startOfDay(d); const wd = (x.getDay() + 6) % 7; return addDays(x, -wd); }
+const toLocalInput = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const toGraphLocal = d => toLocalInput(d) + ':00';
+const ymd = d => toLocalInput(d).slice(0, 10);
+const parseLocal = s => s ? new Date(s.slice(0, 19)) : null;
+const daysAgo = iso => Math.floor((startOfDay(new Date()) - startOfDay(new Date(iso))) / 864e5);
+const fmtDay = d => d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
+const fmtTime = d => d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+
+function toast(msg, isErr) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'show' + (isErr ? ' err' : '');
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = '', isErr ? 6000 : 2800);
+}
+
+/* ---------- Auth + Graph ---------- */
+// Sign-ins for browser apps last about 24 hours. When the silent renewal can't finish (it needs you, or the
+// hidden renewal window times out or is blocked), go back to Microsoft once instead of failing every request.
+let redirecting = false;
+const RENEW_ERRORS = ['monitor_window_timeout', 'token_renewal_error', 'login_required', 'interaction_required', 'consent_required', 'no_tokens_found', 'block_iframe_reload', 'user_login_error'];
+async function getToken() {
+  try { return (await msalApp.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; }
+  catch (e) {
+    const needsUser = e instanceof msal.InteractionRequiredAuthError || RENEW_ERRORS.includes(e.errorCode) || /timeout|iframe|expired/i.test(e.message || '');
+    if (needsUser && !redirecting) {
+      redirecting = true;
+      toast('Your sign-in needs renewing. Taking you to Microsoft…');
+      await msalApp.acquireTokenRedirect({ scopes: SCOPES, account });
+    }
+    throw e;
+  }
+}
+
+async function graph(method, path, body, opts = {}) {
+  const headers = {
+    Authorization: 'Bearer ' + await getToken(),
+    Prefer: `IdType="ImmutableId", outlook.timezone="${CONFIG.timeZone}", outlook.body-content-type="html"`,
+  };
+  let payload;
+  if (body !== undefined) {
+    headers['Content-Type'] = opts.contentType || 'application/json';
+    payload = opts.raw ? body : JSON.stringify(body);
+  }
+  const res = await fetch(path.startsWith('http') ? path : GRAPH + path, { method, headers, body: payload });
+  if (!res.ok) {
+    let msg = res.status + ' ' + res.statusText;
+    try { const j = await res.json(); msg = j.error?.message || msg; } catch {}
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function graphAll(path) {
+  const out = []; let url = path;
+  while (url) { const page = await graph('GET', url); out.push(...page.value); url = page['@odata.nextLink']; }
+  return out;
+}
+
+/* ---------- Task model ---------- */
+const getMeta = m => m._meta || (m._meta = (() => {
+  try { return JSON.parse(m.singleValueExtendedProperties?.[0]?.value || '{}'); } catch { return {}; }
+})());
+const getPri = m => { for (const [k, p] of Object.entries(PRI)) if ((m.categories || []).includes(p.name)) return +k; return 0; };
+function getStatus(m) {
+  if ((m.categories || []).includes(WAIT_CAT)) return 'waiting';
+  const meta = getMeta(m);
+  return (getPri(m) || meta.effort || getDue(m) || meta.notes || meta.checklist?.length || meta.title || meta.eventId || meta.repliedAt) ? 'progress' : 'unsorted';
+}
+const statusLabel = k => STATUS.find(s => s.key === k).label;
+const getDue = m => m.flag?.dueDateTime?.dateTime ? parseLocal(m.flag.dueDateTime.dateTime) : null;
+const taskTitle = m => getMeta(m).title || m.subject || '(no subject)';
+const PRI_TONE = { 0:'grey', 1:'red', 2:'amber', 3:'blue' };
+// Effort (how hard a task is), stored in the hidden property on the email
+const EFFORT = { 1:{ label:'Quick win', tone:'green', icon:'bolt' }, 2:{ label:'Moderate', tone:'teal', icon:'timelapse' }, 3:{ label:'Complex', tone:'purple', icon:'psychology' } };
+const getEffort = m => getMeta(m).effort || 0;
+const setEffort = (m, e) => patchTask(m, { meta: { effort: e || null } });
+const STATUS_META = { unsorted:{ tone:'grey', icon:'inbox' }, progress:{ tone:'teal', icon:'autorenew' }, waiting:{ tone:'purple', icon:'hourglass_top' } };
+const AV_TONES = ['blue','green','purple','pink','teal','amber','red'];
+const bdg = (tone, icon, text, extra = '') => `<span class="bdg t-${tone} ${extra}">${icon ? `<span class="ms">${icon}</span>` : ''}${text}</span>`;
+function avatar(m, size = 24) {
+  const name = fromName(m), addr = m.from?.emailAddress?.address || name;
+  let h = 0; for (const c of addr.toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const parts = name.replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/);
+  const ini = ((parts[0]?.[0] || '?') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+  return `<span class="av t-${AV_TONES[h % AV_TONES.length]}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px">${esc(ini)}</span>`;
+}
+function fmtAge(iso) {
+  const mins = (Date.now() - new Date(iso)) / 6e4;
+  return mins < 60 ? Math.max(1, Math.round(mins)) + 'm' : mins < 1440 ? Math.round(mins / 60) + 'h' : Math.round(mins / 1440) + 'd';
+}
+function taskBadges(m, { status = false, pri = true, eff = true, due: showDue = false } = {}) {
+  const meta = getMeta(m), due = getDue(m), p = getPri(m), out = [];
+  if (meta.newReply) out.push(bdg('pink', 'mark_email_unread', 'New reply', 'solid'));
+  if (meta.quick) out.push(bdg('blue', 'add_task', 'My task'));
+  if (pri && p) out.push(bdg(PRI_TONE[p], 'flag', PRI[p].label));
+  if (eff && meta.effort) out.push(bdg(EFFORT[meta.effort].tone, EFFORT[meta.effort].icon, EFFORT[meta.effort].label));
+  if (status) { const st = getStatus(m); out.push(bdg(STATUS_META[st].tone, STATUS_META[st].icon, statusLabel(st))); }
+  if (due && showDue) { const c = dueClass(due); out.push(bdg(c === 'over' ? 'red' : c === 'today' ? 'amber' : 'grey', c === 'over' ? 'warning' : 'schedule', esc(fmtDue(due)), c === 'over' ? 'solid' : '')); }
+  if (getStatus(m) === 'waiting' && meta.waitingSince) out.push(bdg('purple', 'hourglass_top', `Waiting ${daysAgo(meta.waitingSince)}d`));
+  if (isChaseDue(m)) out.push(bdg('amber', 'notification_important', 'Chase due', 'solid'));
+  else if (getStatus(m) === 'waiting' && meta.chaseAt) out.push(bdg('purple', 'alarm', 'Chase ' + chaseText(meta.chaseAt)));
+  if (isSnoozed(m)) out.push(bdg('grey', 'snooze', fmtDay(new Date(meta.snoozeUntil))));
+  if (meta.checklist?.length) { const d = meta.checklist.filter(c => c.d).length; out.push(bdg(d === meta.checklist.length ? 'green' : 'teal', 'checklist', `${d}/${meta.checklist.length}`)); }
+  if (meta.notes) out.push(`<span class="bdg t-amber notes-ic" data-tip="${esc(meta.notes)}"><span class="ms">sticky_note_2</span>Notes</span>`);
+  if (meta.eventId) out.push(bdg('blue', 'event', 'Booked'));
+  if (m.hasAttachments) out.push(bdg('grey', 'attach_file', ''));
+  return out.join('');
+}
+const QUICK = {
+  all:      { label:'All tasks',  icon:'checklist',          tone:'blue',   fn: () => true },
+  unsorted: { label:'Unsorted',   icon:'inbox',              tone:'grey',   fn: m => getStatus(m) === 'unsorted' },
+  progress: { label:'In progress',icon:'autorenew',          tone:'teal',   fn: m => getStatus(m) === 'progress' },
+  waiting:  { label:'Waiting on', icon:'hourglass_top',      tone:'purple', fn: m => getStatus(m) === 'waiting' },
+  high:     { label:'High priority', icon:'priority_high',   tone:'red',    fn: m => getPri(m) === 1 },
+  quickwin: { label:'Quick wins', icon:'bolt',               tone:'green',  fn: m => getEffort(m) === 1 },
+  newreply: { label:'New replies',icon:'mark_email_unread',  tone:'pink',   fn: m => !!getMeta(m).newReply },
+  chase:    { label:'Chase due',  icon:'notification_important', tone:'amber', fn: m => isChaseDue(m) },
+};
+const fromName = m => m.from?.emailAddress?.name || m.from?.emailAddress?.address || 'Unknown sender';
+const isSnoozed = m => { const s = getMeta(m).snoozeUntil; return !!s && new Date(s) > new Date(); };
+const findMsg = id => state.messages.find(m => m.id === id);
+
+function dueClass(d) {
+  if (!d) return '';
+  const t = startOfDay(new Date());
+  return startOfDay(d) < t ? 'over' : +startOfDay(d) === +t ? 'today' : '';
+}
+function fmtDue(d, long) {
+  if (!d) return long ? 'Set due date' : '';
+  const cls = dueClass(d);
+  const t = (d.getHours() || d.getMinutes()) ? ' ' + fmtTime(d) : '';
+  return (cls === 'over' ? 'Overdue · ' : cls === 'today' ? 'Today' + (t ? ' ·' : '') : (long ? 'Due ' : '')) + (cls === 'today' ? t : fmtDay(d) + t);
+}
+
+function sorted(list) {
+  return [...list].sort((a, b) => {
+    const pa = getPri(a) || 9, pb = getPri(b) || 9;
+    if (pa !== pb) return pa - pb;
+    const da = getDue(a), db = getDue(b);
+    if (da && db && +da !== +db) return da - db;
+    if (!!da !== !!db) return da ? -1 : 1;
+    return new Date(b.receivedDateTime) - new Date(a.receivedDateTime);
+  });
+}
+
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  return state.messages.filter(m => {
+    if (isSnoozed(m) !== state.showSnoozed) return false;
+    if (state.quick !== 'all' && !QUICK[state.quick].fn(m)) return false;
+    if (!q) return true;
+    const hay = [taskTitle(m), m.subject, fromName(m), m.from?.emailAddress?.address, m.bodyPreview, getMeta(m).notes].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+/** One PATCH for categories, flag and/or hidden meta, with optimistic update. */
+async function patchTask(m, { categories, flag, meta }) {
+  const before = { categories: m.categories, flag: m.flag, meta: getMeta(m) };
+  const body = {};
+  if (categories) { body.categories = categories; m.categories = categories; }
+  if (flag) { body.flag = flag; m.flag = flag; }
+  if (meta) {
+    const merged = { ...getMeta(m), ...meta };
+    Object.keys(merged).forEach(k => merged[k] == null && delete merged[k]);
+    body.singleValueExtendedProperties = [{ id: PROP, value: JSON.stringify(merged) }];
+    m._meta = merged;
+  }
+  renderMain();
+  try { await graph('PATCH', `/me/messages/${enc(m.id)}`, body); }
+  catch (e) {
+    m.categories = before.categories; m.flag = before.flag; m._meta = before.meta; renderMain();
+    toast('Couldn’t save: ' + e.message, true); throw e;
+  }
+}
+
+function catsWith(m, removeList, add) {
+  const c = (m.categories || []).filter(x => !removeList.includes(x));
+  if (add) c.push(add);
+  return c;
+}
+const setPriority = (m, p) => patchTask(m, { categories: catsWith(m, Object.values(PRI).map(x => x.name), p ? PRI[p].name : null) });
+
+/** chaseAt: ISO string, null to clear, or undefined to leave unchanged */
+async function setWaiting(m, on, chaseAt) {
+  const isW = getStatus(m) === 'waiting';
+  if (on && isW) { if (chaseAt === undefined) return; await patchTask(m, { meta: { chaseAt } }); }
+  else if (!on && !isW) return;
+  else await patchTask(m, { categories: catsWith(m, STATUS_CATS, on ? WAIT_CAT : null),
+    meta: { waitingSince: on ? (getMeta(m).waitingSince || new Date().toISOString()) : null, chaseAt: on ? (chaseAt || null) : null } });
+  await syncChaseEvent(m);
+}
+
+/** Keeps a short "Chase:" entry in the Outlook calendar in step with the chase date, so Outlook reminds you even when FlaggedFlow is closed. */
+async function syncChaseEvent(m) {
+  try {
+    const meta = getMeta(m), want = CONFIG.chaseReminders && getStatus(m) === 'waiting' && meta.chaseAt;
+    if (!want) {
+      if (meta.chaseEventId) {
+        await graph('DELETE', `/me/events/${enc(meta.chaseEventId)}`).catch(e => { if (e.status !== 404) throw e; });
+        await patchTask(m, { meta: { chaseEventId: null } });
+      }
+      return;
+    }
+    const start = new Date(meta.chaseAt), end = new Date(start.getTime() + 15 * 60000);
+    const ev = {
+      subject: '⏰ Chase: ' + taskTitle(m),
+      body: { contentType:'HTML', content: `<p>Chase ${esc(fromName(m))} about this.</p><p><a href="${esc(m.webLink)}">Open the email in Outlook</a></p>` },
+      start: { dateTime: toGraphLocal(start), timeZone: CONFIG.timeZone }, end: { dateTime: toGraphLocal(end), timeZone: CONFIG.timeZone },
+      showAs: 'free', isReminderOn: true, reminderMinutesBeforeStart: 0,
+    };
+    let saved = null;
+    if (meta.chaseEventId) saved = await graph('PATCH', `/me/events/${enc(meta.chaseEventId)}`, linkTo(m, ev)).catch(e => { if (e.status !== 404) throw e; return null; });
+    if (!saved) saved = await graph('POST', eventsPath(), linkTo(m, ev));
+    if (saved.id !== meta.chaseEventId) await patchTask(m, { meta: { chaseEventId: saved.id } });
+  } catch (e) { console.warn('Chase reminder not updated:', e.message); }
+}
+const dropChaseEvent = m => { const id = getMeta(m).chaseEventId; if (id) graph('DELETE', `/me/events/${enc(id)}`).catch(() => {}); };
+const isChaseDue = m => getStatus(m) === 'waiting' && !!getMeta(m).chaseAt && new Date(getMeta(m).chaseAt) <= new Date();
+/** date "yyyy-mm-dd" + optional time "hh:mm" -> ISO, or null. No time = the current time (i.e. when the reply is sent). */
+const chaseFrom = (d, t) => d ? new Date(`${d}T${t || toLocalInput(new Date()).slice(11)}:00`).toISOString() : null;
+const chaseText = iso => { const d = new Date(iso); return fmtDay(d) + ' ' + fmtTime(d); };
+
+function dueFlag(due) {
+  const today = startOfDay(new Date());
+  const start = startOfDay(due) < today ? startOfDay(due) : today;
+  return { flagStatus:'flagged',
+    startDateTime:{ dateTime: toGraphLocal(start), timeZone: CONFIG.timeZone },
+    dueDateTime:{ dateTime: toGraphLocal(due), timeZone: CONFIG.timeZone } };
+}
+
+/** Create or move the task's calendar slot; also sets the flag due date. */
+async function upsertEvent(m, start, minutes) {
+  const end = new Date(start.getTime() + minutes * 60000);
+  const p = getPri(m);
+  const event = {
+    subject: '📌 ' + taskTitle(m),
+    body: { contentType:'HTML', content: `<p>Task from an email from ${esc(fromName(m))}.</p><p><a href="${esc(m.webLink)}">Open the email in Outlook</a></p>` },
+    start: { dateTime: toGraphLocal(start), timeZone: CONFIG.timeZone },
+    end:   { dateTime: toGraphLocal(end), timeZone: CONFIG.timeZone },
+    isReminderOn: true, reminderMinutesBeforeStart: 15, showAs: 'busy',
+    categories: p ? [PRI[p].name] : [],
+  };
+  let ev = null;
+  const existing = getMeta(m).eventId;
+  if (existing) { try { ev = await graph('PATCH', `/me/events/${enc(existing)}`, linkTo(m, event)); } catch (e) { if (e.status !== 404) throw e; } }
+  if (!ev) ev = await graph('POST', eventsPath(), linkTo(m, event));
+  await patchTask(m, { flag: dueFlag(start), meta: { eventId: ev.id } });
+  return ev;
+}
+
+async function removeEvent(m) {
+  const id = getMeta(m).eventId; if (!id) return;
+  try { await graph('DELETE', `/me/events/${enc(id)}`); } catch (e) { if (e.status !== 404) throw e; }
+  await patchTask(m, { meta: { eventId: null } });
+}
+
+function snoozeDate(key) {
+  const d = new Date(); d.setHours(8, 0, 0, 0);
+  if (key === 'tomorrow') return addDays(d, 1);
+  if (key === 'monday') return addDays(mondayOf(d), 7);
+  if (key === 'week') return addDays(d, 7);
+  return null;
+}
+async function snooze(m, key) {
+  if (key === 'clear') return patchTask(m, { meta: { snoozeUntil: null } });
+  if (key === 'pick') return openSnooze(m);
+  const d = snoozeDate(key);
+  await patchTask(m, { meta: { snoozeUntil: d.toISOString() } });
+  toast('Snoozed until ' + fmtDay(d) + ' ' + fmtTime(d));
+}
+
+/* ---------- Loading ---------- */
+async function loadFlagged() {
+  const sel = 'id,subject,from,receivedDateTime,bodyPreview,webLink,flag,categories,hasAttachments,conversationId';
+  const expand = `singleValueExtendedProperties($filter=id eq '${PROP}')`;
+  return graphAll(`/me/messages?$filter=${enc("flag/flagStatus eq 'flagged'")}&$select=${sel}&$expand=${enc(expand)}&$top=100`);
+}
+
+/* ---------- The "Flagged" calendar: every slot and chase reminder the app makes goes here ---------- */
+const CAL_NAME = 'Flagged';
+const eventsPath = () => state.calId ? `/me/calendars/${enc(state.calId)}/events` : '/me/events';
+async function ensureFlaggedCalendar() {
+  try {
+    const cals = await graphAll('/me/calendars?$select=id,name&$top=100');
+    const found = cals.find(c => (c.name || '').toLowerCase() === CAL_NAME.toLowerCase());
+    state.calId = found ? found.id : (await graph('POST', '/me/calendars', { name: CAL_NAME, color: 'lightOrange' })).id;
+  } catch (e) { console.warn('Couldn’t set up the Flagged calendar, using the main calendar:', e.message); state.calId = null; }
+}
+/** One-off: moves slots and chase reminders made before the Flagged calendar existed out of the main calendar. */
+async function migrateEvents() {
+  if (!state.calId) return;
+  const key = 'flaggedFlow:calMoved:' + account.homeAccountId;
+  try { if (localStorage.getItem(key)) return; } catch {}
+  let moved = 0, failed = 0;
+  for (const m of [...state.messages]) for (const field of ['eventId', 'chaseEventId']) {
+    const id = getMeta(m)[field]; if (!id) continue;
+    try {
+      const ev = await graph('GET', `/me/events/${enc(id)}?$select=subject,body,start,end,showAs,isReminderOn,reminderMinutesBeforeStart,categories&$expand=calendar($select=id)`);
+      if (ev.calendar?.id === state.calId) continue;
+      const { subject, body, start, end, showAs, isReminderOn, reminderMinutesBeforeStart, categories } = ev;
+      const copy = await graph('POST', eventsPath(), linkTo(m, { subject, body, start, end, showAs, isReminderOn, reminderMinutesBeforeStart, categories }));
+      await graph('DELETE', `/me/events/${enc(id)}`);
+      await patchTask(m, { meta: { [field]: copy.id } });
+      moved++;
+    } catch (e) { if (e.status !== 404) failed++; }
+  }
+  if (!failed) try { localStorage.setItem(key, '1'); } catch {}
+  if (moved) toast(`Moved ${moved} calendar entr${moved === 1 ? 'y' : 'ies'} into your Flagged calendar`);
+}
+
+async function loadWeek() {
+  const s = state.weekStart, e = addDays(s, 5);
+  const q = `calendarView?startDateTime=${enc(s.toISOString())}&endDateTime=${enc(e.toISOString())}&$select=id,subject,start,end,isAllDay,showAs&$top=200`;
+  const [main, flagged] = await Promise.all([graphAll(`/me/${q}`), state.calId ? graphAll(`/me/calendars/${enc(state.calId)}/${q}`).catch(() => []) : []]);
+  const seen = new Set(main.map(x => x.id));
+  state.weekEvents = [...main, ...flagged.filter(x => !seen.has(x.id))];
+}
+
+async function refresh(quiet) {
+  try {
+    const [msgs] = await Promise.all([loadFlagged(), state.view === 'week' ? loadWeek() : null]);
+    state.messages = msgs; state.loaded = true; state.lastSync = new Date();
+    renderMain();
+    if (await trackConversations()) { state.messages = await loadFlagged(); renderMain(); }
+    notifyCheck();
+    cleanupFinished();
+  } catch (e) {
+    if (!quiet && !redirecting) toast('Couldn’t load: ' + e.message, true);
+    console.error(e);
+  }
+}
+
+/* ---------- Tidy up tasks finished outside FlaggedFlow ---------- */
+// Every slot and chase reminder in the Flagged calendar carries its task email's ID (EV_PROP). When a task disappears
+// because it was marked complete, unflagged or deleted in Outlook, its upcoming calendar entries are deleted and its
+// FlaggedFlow tags removed. Everything needed is in the mailbox, so any device can do this.
+const CLEANUP_EVERY = 5 * 60000;
+async function cleanupFinished(force) {
+  if (state.cleaning || !state.calId) return;
+  if (!force && state.lastCleanup && Date.now() - state.lastCleanup < CLEANUP_EVERY) return;
+  state.cleaning = true; state.lastCleanup = Date.now();
+  try {
+    const from = toGraphLocal(startOfDay(new Date()));
+    const expand = `singleValueExtendedProperties($filter=id eq '${EV_PROP}')`;
+    const events = await graphAll(`/me/calendars/${enc(state.calId)}/events?$filter=${enc(`start/dateTime ge '${from}'`)}&$select=id&$expand=${enc(expand)}&$top=100`);
+    const live = new Set(state.messages.map(m => m.id)), inUse = new Set();
+    state.messages.forEach(m => { const x = getMeta(m); if (x.eventId) inUse.add(x.eventId); if (x.chaseEventId) inUse.add(x.chaseEventId); });
+    const byTask = new Map();
+    for (const ev of events) {
+      const taskId = ev.singleValueExtendedProperties?.[0]?.value;
+      if (!taskId || live.has(taskId) || state.handled.has(taskId) || inUse.has(ev.id)) continue;
+      if (!byTask.has(taskId)) byTask.set(taskId, []);
+      byTask.get(taskId).push(ev.id);
+    }
+    let tidied = 0;
+    for (const [taskId, evIds] of byTask) {
+      let msg = null;
+      try { msg = await graph('GET', `/me/messages/${enc(taskId)}?$select=flag,categories`); }
+      catch (e) { if (e.status !== 404) continue; }      // 404 = deleted: still remove its calendar entries
+      if (msg?.flag?.flagStatus === 'flagged') continue; // flagged again since the list loaded
+      for (const id of evIds) await graph('DELETE', `/me/events/${enc(id)}`).catch(() => {});
+      if (msg && (msg.categories || []).some(c => OUR_CATS.includes(c)))
+        await graph('PATCH', `/me/messages/${enc(taskId)}`, { categories: msg.categories.filter(c => !OUR_CATS.includes(c)) }).catch(() => {});
+      tidied++;
+    }
+    if (tidied && state.view === 'week') loadWeek().then(renderMain).catch(() => {});
+  } catch (e) { console.warn('Tidy-up skipped:', e.message); }
+  finally { state.cleaning = false; }
+}
+
+/** One-off per device: adds the task link to calendar entries made before entries carried one. Safe to repeat. */
+async function linkOldEvents() {
+  const key = 'flaggedFlow:evLinked:' + account.homeAccountId;
+  try { if (localStorage.getItem(key)) return; localStorage.removeItem('flaggedFlow:snap:' + account.homeAccountId); } catch {}
+  let failed = 0;
+  for (const m of [...state.messages]) for (const field of ['eventId', 'chaseEventId']) {
+    const id = getMeta(m)[field]; if (!id) continue;
+    try { await graph('PATCH', `/me/events/${enc(id)}`, linkTo(m, {})); } catch (e) { if (e.status !== 404) failed++; }
+  }
+  if (!failed) try { localStorage.setItem(key, '1'); } catch {}
+}
+
+/* ---------- Conversation tracking ---------- */
+const convFilter = cid => enc(`conversationId eq '${cid.replace(/'/g, "''")}'`);
+const isMine = x => [state.me, (account.username || '').toLowerCase()].includes((x.from?.emailAddress?.address || '').toLowerCase());
+const inThread = x => !x.isDraft && !state.skipFolders.has(x.parentFolderId);
+
+/** Finds replies to flagged emails; moves the flag (and all task data) to the newest reply. Returns true if anything moved. */
+async function trackConversations() {
+  if (state.tracking) return false;
+  state.tracking = true;
+  try {
+    const tasks = state.messages.filter(m => m.conversationId);
+    const convs = [...new Set(tasks.map(m => m.conversationId))];
+    const threads = {};
+    for (let i = 0; i < convs.length; i += 20) {
+      const chunk = convs.slice(i, i + 20);
+      const res = await graph('POST', '/$batch', { requests: chunk.map((c, j) => ({
+        id: String(j), method: 'GET',
+        url: `/me/messages?$filter=${convFilter(c)}&$select=id,from,receivedDateTime,isDraft,parentFolderId,categories,webLink&$top=50`,
+        headers: { Prefer: 'IdType="ImmutableId"' },
+      })) });
+      res.responses.forEach(r => { if (r.status === 200) threads[chunk[+r.id]] = r.body.value; });
+    }
+    let moved = false;
+    const handled = new Set();
+    // newest task first, so older duplicates in the same thread fold into it
+    for (const m of [...tasks].sort((a, b) => new Date(b.receivedDateTime) - new Date(a.receivedDateTime))) {
+      const list = threads[m.conversationId]; if (!list) continue;
+      const newer = list.filter(x => inThread(x) && !isMine(x) && x.id !== m.id && new Date(x.receivedDateTime) > new Date(m.receivedDateTime))
+                        .sort((a, b) => new Date(b.receivedDateTime) - new Date(a.receivedDateTime));
+      if (!newer.length || handled.has(m.id)) continue;
+      const target = findMsg(newer[0].id) || newer[0];
+      try { await moveTaskTo(m, target); moved = true; handled.add(target.id); }
+      catch (e) { console.warn('Couldn’t move task to newest reply', e); }
+    }
+    return moved;
+  } catch (e) { console.warn('Conversation tracking skipped:', e.message); return false; }
+  finally { state.tracking = false; }
+}
+
+async function moveTaskTo(m, t) {
+  const meta = { ...getMeta(m), ...(t.id && findMsg(t.id) ? getMeta(t) : {}), newReply: true };
+  let ours = (m.categories || []).filter(c => OUR_CATS.includes(c));
+  ours = ours.filter(c => !STATUS_CATS.includes(c) || c === WAIT_CAT);
+  if (getStatus(m) === 'waiting') { ours = ours.filter(c => c !== WAIT_CAT); delete meta.waitingSince; delete meta.chaseAt; if (meta.chaseEventId) { dropChaseEvent(m); delete meta.chaseEventId; } }
+  const categories = [...(t.categories || []).filter(c => !OUR_CATS.includes(c)), ...ours];
+  const flag = { flagStatus:'flagged' };
+  if (m.flag?.startDateTime?.dateTime) flag.startDateTime = m.flag.startDateTime;
+  if (m.flag?.dueDateTime?.dateTime) flag.dueDateTime = m.flag.dueDateTime;
+  await graph('PATCH', `/me/messages/${enc(t.id)}`, { flag, categories, singleValueExtendedProperties: [{ id: PROP, value: JSON.stringify(meta) }] });
+  await graph('PATCH', `/me/messages/${enc(m.id)}`, { flag: { flagStatus:'notFlagged' },
+    categories: (m.categories || []).filter(c => !OUR_CATS.includes(c)), singleValueExtendedProperties: [{ id: PROP, value: '{}' }] });
+  if (meta.eventId) graph('PATCH', `/me/events/${enc(meta.eventId)}`, linkTo(t, t.webLink ? { body: { contentType:'HTML',
+    content: `<p>Task from an email from ${esc(fromName(t))}.</p><p><a href="${esc(t.webLink)}">Open the latest email in Outlook</a></p>` } } : {})).catch(() => {});
+  if (state.todaySel === m.id) state.todaySel = t.id;
+  state.handled.add(m.id);   // its calendar entries now belong to the newer email, so don't tidy them away
+}
+
+async function loadIdentity() {
+  try { const me = await graph('GET', '/me?$select=mail,userPrincipalName'); state.me = (me.mail || me.userPrincipalName || '').toLowerCase(); } catch {}
+  for (const f of ['deleteditems', 'junkemail', 'drafts']) {
+    try { state.skipFolders.add((await graph('GET', `/me/mailFolders/${f}?$select=id`)).id); } catch {}
+  }
+}
+
+async function ensureCategories() {
+  try {
+    const existing = (await graph('GET', '/me/outlook/masterCategories')).value.map(c => c.displayName);
+    const want = [...Object.values(PRI).map(p => [p.name, p.color]), ...STATUS.filter(s => s.cat).map(s => [s.cat, s.color])];
+    for (const [name, color] of want) if (!existing.includes(name)) await graph('POST', '/me/outlook/masterCategories', { displayName: name, color });
+  } catch (e) { console.warn('Category setup skipped:', e.message); }
+}
+
+/* ---------- OneDrive: signature.html + templates/*.html ---------- */
+const localKey = () => 'flaggedTasks:' + account.homeAccountId;
+async function downloadText(item) { return (await fetch(item['@microsoft.graph.downloadUrl'])).text(); }
+
+async function loadFiles() {
+  try {
+    try { state.signature = await downloadText(await graph('GET', '/me/drive/special/approot:/signature.html')); }
+    catch (e) {
+      if (e.status !== 404) throw e;
+      // carry over a signature saved by the first version
+      try { state.signature = JSON.parse(await downloadText(await graph('GET', '/me/drive/special/approot:/settings.json'))).signature || ''; } catch {}
+    }
+    try {
+      const items = await graphAll('/me/drive/special/approot:/templates:/children');
+      state.templates = await Promise.all(items.filter(i => /\.html?$/i.test(i.name)).map(async i =>
+        ({ id: i.id, name: i.name.replace(/\.html?$/i, ''), html: await downloadText(i) })));
+      state.templates.sort((a, b) => a.name.localeCompare(b.name));
+    } catch (e) { if (e.status !== 404) throw e; state.templates = []; }
+    state.store = 'onedrive';
+  } catch (e) {
+    console.warn('OneDrive unavailable, using this browser:', e.message);
+    state.store = 'local';
+    try { const l = JSON.parse(localStorage.getItem(localKey()) || '{}'); state.signature = l.signature || ''; state.templates = l.templates || []; } catch {}
+  }
+}
+
+function saveLocal() {
+  try { localStorage.setItem(localKey(), JSON.stringify({ signature: state.signature, templates: state.templates })); } catch {}
+}
+async function putFile(path, html) {
+  return graph('PUT', `/me/drive/special/approot:/${path}:/content`, html, { raw:true, contentType:'text/html' });
+}
+
+/* ---------- Shell + routing ---------- */
+function renderShell() {
+  $('#who').textContent = account.name || account.username;
+  $('#btnSettings').hidden = false; $('#btnSignOut').hidden = false; $('#btnNotify').hidden = !('Notification' in window); paintNotify(); $('#fabAdd').hidden = false;
+  $('#app').innerHTML = `
+    <div class="toolbar">
+      <div class="tabs" id="tabs">${Object.entries(VIEWS).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
+      <div class="search"><span class="ms">search</span><input type="text" id="search" placeholder="Search subject, sender or notes"></div>
+      <button id="btnSnoozed" class="chip"></button>
+      <button id="btnRefresh" class="icon" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="view"></div>`;
+  $('#stats').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; state.quick = state.quick === b.dataset.q ? 'all' : b.dataset.q; state.todayMounted = null; renderMain(); };
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.v); };
+  $('#search').oninput = e => { state.q = e.target.value; renderMain(); };
+  $('#btnSnoozed').onclick = () => { state.showSnoozed = !state.showSnoozed; renderMain(); };
+  $('#btnRefresh').onclick = () => refresh();
+}
+
+function setView(v) {
+  state.view = v; state.todayMounted = null; state.tri = null;
+  if (v === 'week') loadWeek().then(renderMain).catch(e => toast('Couldn’t load calendar: ' + e.message, true));
+  renderMain();
+}
+
+function renderMain() {
+  if (!$('#view')) return;
+  const todayCount = todayList().length, unsortedCount = state.messages.filter(m => !isSnoozed(m) && getStatus(m) === 'unsorted').length;
+  $('#tabs').querySelectorAll('button').forEach(b => {
+    b.className = b.dataset.v === state.view ? 'on' : '';
+    b.innerHTML = ic(VIEW_ICONS[b.dataset.v], '') + VIEWS[b.dataset.v] + (b.dataset.v === 'today' && todayCount ? ` <span class="n">${todayCount}</span>` : '')
+      + (b.dataset.v === 'triage' && unsortedCount ? ` <span class="n blue">${unsortedCount}</span>` : '');
+  });
+  const nSnoozed = state.messages.filter(isSnoozed).length;
+  $('#btnSnoozed').innerHTML = state.showSnoozed ? ic('check') + 'Snoozed' : ic('snooze') + `Snoozed (${nSnoozed})`;
+  $('#btnSnoozed').className = 'chip' + (state.showSnoozed ? ' on' : '');
+  $('#status').textContent = state.lastSync ? 'Updated ' + fmtTime(state.lastSync) : 'Loading…';
+  const pool = state.messages.filter(m => !isSnoozed(m));
+  $('#stats').innerHTML = Object.entries(QUICK).map(([k, q]) =>
+    `<button class="stat t-${q.tone}${state.quick === k ? ' on' : ''}" data-q="${k}"><span class="si">${ic(q.icon, '')}</span><span><b>${pool.filter(q.fn).length}</b><span class="l">${q.label}</span></span></button>`).join('');
+  if (!state.loaded) { $('#view').innerHTML = '<div class="empty">Loading…</div>'; return; }
+  ({ triage: renderTriage, board: renderBoard, week: renderWeek, table: renderTable, today: renderToday })[state.view]();
+}
+
+/* ---------- Shared card ---------- */
+function cardHtml(m, extraClass = '', opts = {}) {
+  const p = getPri(m);
+  return `<div class="card t-${PRI_TONE[p]} ${p ? '' : 'nop'} ${extraClass}" draggable="true" data-id="${esc(m.id)}">
+    <div class="c-top">${avatar(m, 22)}<span class="c-from">${esc(fromName(m))}</span><span class="c-age">${fmtAge(m.receivedDateTime)}</span></div>
+    <div class="ct">${esc(taskTitle(m))}</div>
+    <div class="c-badges">${taskBadges(m, opts)}</div></div>`;
+}
+
+function emptyMsg() {
+  if (state.showSnoozed) return 'No snoozed tasks.';
+  if (state.q) return 'No tasks match your search.';
+  return state.messages.length ? 'Nothing here.' : 'No flagged emails. Flag one in Outlook and it’ll appear here.';
+}
+
+function bindDrag(root, onDrop) {
+  root.ondragstart = e => { const c = e.target.closest('[data-id]'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.id); c.classList.add('dragging'); };
+  root.ondragend = e => e.target.closest?.('[data-id]')?.classList.remove('dragging');
+  root.ondragover = e => { const z = e.target.closest('[data-drop]'); if (z) { e.preventDefault(); z.classList.add('drop'); } };
+  root.ondragleave = e => { const z = e.target.closest('[data-drop]'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('drop'); };
+  root.ondrop = e => {
+    const z = e.target.closest('[data-drop]'); if (!z) return;
+    e.preventDefault(); z.classList.remove('drop');
+    const m = findMsg(e.dataTransfer.getData('text/plain'));
+    if (m) onDrop(m, z, e);
+  };
+}
+
+/* ---------- View A: Board ---------- */
+const BOARD_MODES = {
+  priority: { label:'Priority', cols: () => [1, 2, 3, 0].map(p => ({ key:String(p), label: p ? PRI[p].label : 'No priority', tone: PRI_TONE[p], icon: p ? 'flag' : 'outlined_flag', fn: m => getPri(m) === p })) },
+  due: { label:'Due date', cols: () => {
+    const eow = addDays(mondayOf(new Date()), 6);
+    const cls = d => dueClass(d);
+    return [
+      { key:'over',  label:'Overdue',   tone:'red',   icon:'warning',        fn: m => cls(getDue(m)) === 'over', nodrop:true },
+      { key:'today', label:'Today',     tone:'amber', icon:'today',          fn: m => cls(getDue(m)) === 'today' },
+      { key:'week',  label:'This week', tone:'green', icon:'date_range',     fn: m => { const d = getDue(m); return d && cls(d) === '' && startOfDay(d) <= eow; } },
+      { key:'later', label:'Later',     tone:'blue',  icon:'event_upcoming', fn: m => { const d = getDue(m); return d && startOfDay(d) > eow; } },
+      { key:'none',  label:'No date',   tone:'grey',  icon:'event_busy',     fn: m => !getDue(m) },
+    ];
+  } },
+  effort: { label:'Effort', cols: () => [1, 2, 3, 0].map(e => ({ key:String(e), label: e ? EFFORT[e].label : 'Not set', tone: e ? EFFORT[e].tone : 'grey', icon: e ? EFFORT[e].icon : 'help', fn: m => getEffort(m) === e })) }
+};
+
+function dropDate(key) {
+  const today = startOfDay(new Date()), mon = mondayOf(today);
+  if (key === 'today') return today;
+  if (key === 'week') { const fri = addDays(mon, 4); return fri > today ? fri : (addDays(today, 1) <= addDays(mon, 6) ? addDays(today, 1) : today); }
+  if (key === 'later') return addDays(mon, 7);
+  return null;
+}
+
+/** Sets or clears the due date; moves an existing calendar slot to the new day at the same time. */
+async function setDueDate(m, date) {
+  if (!date) { await removeEvent(m); return patchTask(m, { flag: { flagStatus:'flagged', startDateTime:null, dueDateTime:null } }); }
+  const evId = getMeta(m).eventId;
+  if (evId) {
+    try {
+      const ev = await graph('GET', `/me/events/${enc(evId)}?$select=start,end`);
+      const s0 = parseLocal(ev.start.dateTime), e0 = parseLocal(ev.end.dateTime);
+      const start = new Date(date); start.setHours(s0.getHours(), s0.getMinutes(), 0, 0);
+      return upsertEvent(m, start, Math.round((e0 - s0) / 6e4));
+    } catch (e) { if (e.status !== 404) throw e; }
+  }
+  return patchTask(m, { flag: dueFlag(date), meta: { eventId: null } });
+}
+
+function renderBoard() {
+  const list = sorted(visible());
+  const mode = state.boardMode, cols = BOARD_MODES[mode].cols();
+  $('#view').innerHTML = `
+    <div class="fbar"><span class="hint">Columns</span>
+      <div class="tabs" id="bmode">${Object.entries(BOARD_MODES).map(([k, b]) => `<button data-bm="${k}" class="${mode === k ? 'on' : ''}">${b.label}</button>`).join('')}</div>
+      <span class="hint">${mode === 'priority' ? 'Drag a card to change its priority.' : mode === 'effort' ? 'Drag a card to change its effort.' : 'Drag a card to change its due date. A booked calendar slot moves with it.'}</span></div>
+    <div class="board" id="board" style="grid-template-columns:repeat(${cols.length}, minmax(0,1fr))">${cols.map(c => {
+      const items = list.filter(c.fn);
+      return `<div class="col t-${c.tone}" ${c.nodrop ? '' : `data-drop="${c.key}"`}><div class="ch"><span class="ch-ic">${ic(c.icon, '')}</span><span>${c.label}</span><span class="cnt">${items.length}</span></div>${items.map(m => cardHtml(m, '', { status:true, pri: mode !== 'priority', eff: mode !== 'effort', due:false })).join('')}</div>`;
+    }).join('')}</div>${list.length ? '' : `<p class="hint" style="text-align:center">${emptyMsg()}</p>`}`;
+  $('#bmode').onclick = e => { const b = e.target.closest('[data-bm]'); if (b) { state.boardMode = b.dataset.bm; try { localStorage.setItem('flaggedFlow:boardMode', state.boardMode); } catch {} renderMain(); } };
+  const b = $('#board');
+  b.onclick = e => { const c = e.target.closest('.card'); if (c) openTask(c.dataset.id); };
+  bindDrag(b, (m, z) => {
+    const k = z.dataset.drop;
+    (mode === 'priority' ? setPriority(m, +k) : mode === 'effort' ? setEffort(m, +k) : setDueDate(m, dropDate(k))).catch(err => toast('Couldn’t update: ' + err.message, true));
+  });
+}
+
+/* ---------- View B: Week planner ---------- */
+function renderWeek() {
+  const list = sorted(visible());
+  const H = CONFIG.dayEnd - CONFIG.dayStart, hourPx = 44;
+  const byEvent = {}, byChase = {};
+  state.messages.forEach(m => { const x = getMeta(m); if (x.eventId) byEvent[x.eventId] = m; if (x.chaseEventId) byChase[x.chaseEventId] = m; });
+  const unscheduled = list.filter(m => !getMeta(m).eventId);
+  const days = [0,1,2,3,4].map(i => addDays(state.weekStart, i));
+  const todayKey = ymd(new Date());
+  const q = state.q.trim();
+
+  const dayCol = d => {
+    const key = ymd(d);
+    const evs = state.weekEvents.filter(ev => !ev.isAllDay && ev.start.dateTime.slice(0, 10) === key);
+    return `<div class="day" data-drop="day" data-date="${key}" style="height:${H * hourPx}px">${evs.map(ev => {
+      const s = parseLocal(ev.start.dateTime), en = parseLocal(ev.end.dateTime);
+      const top = Math.max(0, ((s.getHours() - CONFIG.dayStart) * 60 + s.getMinutes()) / 60 * hourPx);
+      const h = Math.max(18, Math.min(H * hourPx - top, (en - s) / 36e5 * hourPx));
+      if (top >= H * hourPx) return '';
+      const m = byEvent[ev.id];
+      if (m) {
+        if (q && !visible().includes(m)) return '';
+        return `<div class="blk task t-${PRI_TONE[getPri(m)] === 'grey' ? 'blue' : PRI_TONE[getPri(m)]}" draggable="true" data-id="${esc(m.id)}" data-mins="${Math.round((en - s) / 6e4)}" style="top:${top}px;height:${h}px">${fmtTime(s)} ${esc(taskTitle(m))}</div>`;
+      }
+      const cm = byChase[ev.id];
+      if (cm) return `<div class="blk chasebk" data-id="${esc(cm.id)}" style="top:${top}px;height:${h}px" title="Chase: ${esc(taskTitle(cm))}">${ic('alarm')} ${fmtTime(s)} Chase: ${esc(taskTitle(cm))}</div>`;
+      return `<div class="blk mtg" style="top:${top}px;height:${h}px" title="${esc(ev.subject)}">${fmtTime(s)} ${esc(ev.subject)}</div>`;
+    }).join('')}</div>`;
+  };
+
+  $('#view').innerHTML = `
+    <div class="weekbar">
+      <button class="icon" data-wk="-1" aria-label="Previous week"><span class="ms">chevron_left</span></button><button data-wk="0">This week</button><button class="icon" data-wk="1" aria-label="Next week"><span class="ms">chevron_right</span></button>
+      <b>Week of ${fmtDay(state.weekStart)}</b>
+      <span class="hint">Drag a task onto a time to book it in your calendar. Drag it back to the list to remove the slot.</span>
+    </div>
+    <div class="week" id="week">
+      <div class="col t-blue" data-drop="unsched"><div class="ch"><span class="ch-ic">${ic('pending_actions', '')}</span><span>Unscheduled</span><span class="cnt">${unscheduled.length}</span></div>${unscheduled.map(m => cardHtml(m, '', { status:true, due:true })).join('')}</div>
+      <div class="wgrid">
+        <div class="dh" style="border-left:none"></div>
+        ${days.map(d => {
+          const allDay = state.weekEvents.filter(ev => ev.isAllDay && ev.start.dateTime.slice(0, 10) <= ymd(d) && ev.end.dateTime.slice(0, 10) > ymd(d));
+          return `<div class="dh ${ymd(d) === todayKey ? 'now' : ''}"><span class="dn">${fmtDay(d)}</span>${allDay.map(ev => `<div class="ad">${esc(ev.subject)}</div>`).join('')}</div>`;
+        }).join('')}
+        <div class="hours">${Array.from({ length: H }, (_, i) => `<div style="height:${hourPx}px">${pad(CONFIG.dayStart + i)}:00</div>`).join('')}</div>
+        ${days.map(dayCol).join('')}
+      </div>
+    </div>`;
+
+  $('#view').querySelector('.weekbar').onclick = e => {
+    const b = e.target.closest('[data-wk]'); if (!b) return;
+    state.weekStart = +b.dataset.wk === 0 ? mondayOf(new Date()) : addDays(state.weekStart, 7 * b.dataset.wk);
+    loadWeek().then(renderMain).catch(err => toast('Couldn’t load calendar: ' + err.message, true));
+  };
+  const w = $('#week');
+  w.onclick = e => { const c = e.target.closest('[data-id]'); if (c) openTask(c.dataset.id); };
+  bindDrag(w, async (m, z, e) => {
+    try {
+      if (z.dataset.drop === 'unsched') { await removeEvent(m); }
+      else {
+        const rect = z.getBoundingClientRect();
+        const mins = CONFIG.dayStart * 60 + Math.round(((e.clientY - rect.top) / hourPx * 60) / 15) * 15;
+        const start = new Date(z.dataset.date + 'T00:00:00'); start.setMinutes(mins);
+        const cur = w.querySelector(`.blk.task[data-id="${CSS.escape(m.id)}"]`);
+        await upsertEvent(m, start, cur ? +cur.dataset.mins : CONFIG.defaultSlot);
+      }
+      await loadWeek(); renderMain();
+    } catch (err) { toast('Couldn’t update calendar: ' + err.message, true); }
+  });
+}
+
+/* ---------- View C: Table ---------- */
+const TCOLS = [
+  { key:'subject',  label:'Task',     val: m => taskTitle(m).toLowerCase() },
+  { key:'from',     label:'From',     val: m => fromName(m).toLowerCase() },
+  { key:'priority', label:'Priority', val: m => getPri(m) || 9 },
+  { key:'effort',   label:'Effort',   val: m => getEffort(m) || 9 },
+  { key:'status',   label:'Status',   val: m => STATUS.findIndex(s => s.key === getStatus(m)) },
+  { key:'age',      label:'Age',      val: m => -new Date(m.receivedDateTime) },
+];
+const GROUPS = {
+  none:     { label:'No grouping' },
+  from:     { label:'Sender',   key: m => fromName(m) },
+  status:   { label:'Status',   key: m => statusLabel(getStatus(m)) },
+  priority: { label:'Priority', key: m => getPri(m) ? PRI[getPri(m)].label : 'No priority' },
+  effort:   { label:'Effort',   key: m => getEffort(m) ? EFFORT[getEffort(m)].label : 'Effort not set' },
+};
+
+function effortSelect(m) {
+  const e = getEffort(m);
+  return `<select data-act="effort" class="sel-chip t-${e ? EFFORT[e].tone : 'grey'}"><option value="0">Not set</option>${Object.entries(EFFORT).map(([k, x]) => `<option value="${k}"${e === +k ? ' selected' : ''}>${x.label}</option>`).join('')}</select>`;
+}
+function priSelect(m) {
+  const p = getPri(m);
+  return `<select data-act="pri" class="sel-chip t-${PRI_TONE[p]}"><option value="0">No priority</option>${Object.entries(PRI).map(([k, x]) => `<option value="${k}"${p === +k ? ' selected' : ''}>${x.label}</option>`).join('')}</select>`;
+}
+function statusBadge(m) {
+  const st = getStatus(m), meta = getMeta(m);
+  return bdg(STATUS_META[st].tone, STATUS_META[st].icon, statusLabel(st) + (st === 'waiting' && meta.waitingSince ? ` · ${daysAgo(meta.waitingSince)}d` : ''))
+    + (isChaseDue(m) ? ' ' + bdg('amber', 'notification_important', 'Chase due', 'solid') : st === 'waiting' && meta.chaseAt ? ' ' + bdg('purple', 'alarm', chaseText(meta.chaseAt)) : '');
+}
+function snoozeSelect(snoozed) {
+  return `<select data-act="snooze"><option value="">Snooze…</option><option value="tomorrow">Tomorrow 8am</option><option value="monday">Next Monday 8am</option><option value="week">In a week</option><option value="pick">Pick a date…</option>${snoozed ? '<option value="clear">Unsnooze</option>' : ''}</select>`;
+}
+
+function renderTable() {
+  const t = state.table;
+  const col = TCOLS.find(c => c.key === t.sort);
+  let list = visible();
+  list = t.sort === 'priority' ? sorted(list) : [...list].sort((a, b) => (col.val(a) > col.val(b) ? 1 : col.val(a) < col.val(b) ? -1 : 0));
+  if (t.dir < 0) list.reverse();
+  [...t.selected].forEach(id => { if (!list.some(m => m.id === id)) t.selected.delete(id); });
+
+  const row = m => {
+    const due = getDue(m), meta = getMeta(m);
+    return `<tr data-id="${esc(m.id)}">
+      <td><input type="checkbox" data-act="sel"${t.selected.has(m.id) ? ' checked' : ''}></td>
+      <td class="subj" data-act="open" title="${esc(meta.title ? 'Email: ' + (m.subject || '') : m.subject)}">${esc(taskTitle(m))}${meta.newReply ? bdg('pink', 'mark_email_unread', 'New reply', 'solid') : ''}${meta.checklist?.length ? bdg(meta.checklist.every(c => c.d) ? 'green' : 'teal', 'checklist', `${meta.checklist.filter(c => c.d).length}/${meta.checklist.length}`) : ''}${meta.notes ? `<span class="bdg t-amber notes-ic" data-tip="${esc(meta.notes)}"><span class="ms">sticky_note_2</span></span>` : ''}</td>
+      <td><span class="who">${avatar(m, 26)}${esc(fromName(m))}</span></td>
+      <td>${priSelect(m)}</td>
+      <td>${effortSelect(m)}</td>
+      <td>${statusBadge(m)}</td>
+      <td class="hint">${fmtAge(m.receivedDateTime)}</td></tr>`
+      + (meta.checklist || []).map((c, i) => `<tr class="sub${c.d ? ' done' : ''}" data-id="${esc(m.id)}"><td></td>
+          <td colspan="6"><label class="subitem"><span class="ms sm branch">subdirectory_arrow_right</span><input type="checkbox" data-act="subchk" data-i="${i}"${c.d ? ' checked' : ''}><span>${esc(c.t)}</span></label></td></tr>`).join('');
+  };
+  let body = '';
+  if (t.group === 'none') body = list.map(row).join('');
+  else {
+    const groups = new Map();
+    list.forEach(m => { const k = GROUPS[t.group].key(m); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); });
+    const keys = [...groups.keys()];
+    if (t.group === 'from') keys.sort((a, b) => groups.get(b).length - groups.get(a).length || a.localeCompare(b));
+    body = keys.map(k => `<tr class="grp"><td colspan="7">${esc(k)} · ${groups.get(k).length}</td></tr>` + groups.get(k).map(row).join('')).join('');
+  }
+  const n = t.selected.size;
+
+  $('#view').innerHTML = `
+    <div class="toolbar" style="margin-bottom:10px">
+      <label class="hint">Group by <select id="grpBy">${Object.entries(GROUPS).map(([k, g]) => `<option value="${k}"${t.group === k ? ' selected' : ''}>${g.label}</option>`).join('')}</select></label>
+    </div>
+    ${n ? `<div class="bulk" id="bulk"><b>${n} selected</b>
+      <select data-bulk="eff"><option value="">Set effort…</option><option value="0">Not set</option>${Object.entries(EFFORT).map(([k, x]) => `<option value="${k}">${x.label}</option>`).join('')}</select>
+      <select data-bulk="pri"><option value="">Set priority…</option><option value="0">None</option>${Object.entries(PRI).map(([k, x]) => `<option value="${k}">${x.label}</option>`).join('')}</select>
+      <select data-bulk="status"><option value="">Waiting on…</option><option value="on">Mark as waiting on</option><option value="off">Clear waiting on</option></select>
+      <select data-bulk="snooze"><option value="">Snooze…</option><option value="tomorrow">Tomorrow 8am</option><option value="monday">Next Monday 8am</option><option value="week">In a week</option>${state.showSnoozed ? '<option value="clear">Unsnooze</option>' : ''}</select>
+      <button class="text" data-bulk="archive"><span class="ms">task_alt</span>Complete and archive</button>
+      <button class="text" data-bulk="unflag"><span class="ms">outlined_flag</span>Unflag</button>
+      <button class="text" data-bulk="clear">Clear selection</button></div>` : ''}
+    ${list.length ? `<table class="tbl" id="tbl"><thead><tr>
+      <th style="width:30px"><input type="checkbox" data-act="selall"${n && n === list.length ? ' checked' : ''}></th>
+      ${TCOLS.map(c => `<th data-sort="${c.key}">${c.label}${t.sort === c.key ? (t.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}
+    </tr></thead><tbody>${body}</tbody></table>` : `<div class="empty">${emptyMsg()}</div>`}`;
+
+  $('#grpBy').onchange = e => { t.group = e.target.value; renderMain(); };
+  const tbl = $('#tbl');
+  if (tbl) {
+    tbl.onclick = e => {
+      const th = e.target.closest('th[data-sort]');
+      if (th) { if (t.sort === th.dataset.sort) t.dir *= -1; else { t.sort = th.dataset.sort; t.dir = 1; } renderMain(); return; }
+      if (e.target.dataset.act === 'selall') { if (e.target.checked) list.forEach(m => t.selected.add(m.id)); else t.selected.clear(); renderMain(); return; }
+      const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+      if (e.target.dataset.act === 'sel') { e.target.checked ? t.selected.add(tr.dataset.id) : t.selected.delete(tr.dataset.id); renderMain(); }
+      if (e.target.closest('[data-act=open]')) openTask(tr.dataset.id);
+    };
+    tbl.onchange = e => {
+      const tr = e.target.closest('tr[data-id]'); const m = tr && findMsg(tr.dataset.id); if (!m) return;
+      if (e.target.dataset.act === 'pri') setPriority(m, +e.target.value).catch(() => {});
+      if (e.target.dataset.act === 'effort') setEffort(m, +e.target.value).catch(() => {});
+      if (e.target.dataset.act === 'subchk') {
+        const items = [...(getMeta(m).checklist || [])];
+        items[+e.target.dataset.i] = { ...items[+e.target.dataset.i], d: e.target.checked };
+        patchTask(m, { meta: { checklist: items } }).catch(() => {});
+      }
+    };
+  }
+  const bulk = $('#bulk');
+  if (bulk) {
+    const run = async (fn, label) => {
+      const ms = [...t.selected].map(findMsg).filter(Boolean);
+      let ok = 0;
+      for (const m of ms) { try { await fn(m); ok++; } catch {} }
+      toast(`${label}: ${ok} of ${ms.length} done`, ok < ms.length);
+      renderMain();
+    };
+    bulk.onchange = e => {
+      const v = e.target.value; if (v === '') return;
+      const k = e.target.dataset.bulk;
+      if (k === 'pri') run(m => setPriority(m, +v), 'Priority set');
+      if (k === 'eff') run(m => setEffort(m, +v), 'Effort set');
+      if (k === 'status') { if (v === 'on') openWait([...t.selected], () => renderMain()); else run(m => setWaiting(m, false), 'Updated'); e.target.value = ''; }
+      if (k === 'snooze') run(m => v === 'clear' ? patchTask(m, { meta:{ snoozeUntil:null } }) : patchTask(m, { meta:{ snoozeUntil: snoozeDate(v).toISOString() } }), v === 'clear' ? 'Unsnoozed' : 'Snoozed');
+    };
+    bulk.onclick = e => {
+      const k = e.target.closest('button')?.dataset.bulk;
+      if (k === 'clear') { t.selected.clear(); renderMain(); }
+      if (k === 'archive' && confirm(`Mark ${t.selected.size} task(s) complete and move them to Archive without replying?`))
+        run(m => completeTask(m, { mode:'none', after:'complete', archive:true, quiet:true }), 'Completed and archived');
+      if (k === 'unflag' && confirm(`Unflag ${t.selected.size} task(s)? The emails stay where they are.`))
+        run(m => completeTask(m, { mode:'none', after:'unflag', archive:false, quiet:true }), 'Unflagged');
+    };
+  }
+}
+
+/* ---------- View D: Today ---------- */
+function todayList() {
+  const end = addDays(startOfDay(new Date()), 1);
+  return sorted(visible().filter(m => { const d = getDue(m); return (d && d < end) || isChaseDue(m); }))
+    .sort((a, b) => (dueClass(getDue(b)) === 'over') - (dueClass(getDue(a)) === 'over'));
+}
+
+function renderToday() {
+  const list = todayList();
+  if (!list.some(m => m.id === state.todaySel)) state.todaySel = list[0]?.id || null;
+  if (!$('#todayList')) {
+    $('#view').innerHTML = `<div class="todayv"><div class="list" id="todayList"></div><div id="todayPanel"></div></div>`;
+    $('#todayList').onclick = e => { const c = e.target.closest('.card'); if (c) { state.todaySel = c.dataset.id; renderMain(); } };
+  }
+  const over = list.filter(m => dueClass(getDue(m)) === 'over'), rest = list.filter(m => !over.includes(m));
+  $('#todayList').innerHTML = list.length
+    ? (over.length ? `<h4 class="over">Overdue · ${over.length}</h4>${over.map(m => cardHtml(m, m.id === state.todaySel ? 'sel' : '', { due:true })).join('')}` : '')
+      + (rest.length ? `<h4 class="tod">Today · ${rest.length}</h4>${rest.map(m => cardHtml(m, m.id === state.todaySel ? 'sel' : '', { due:true })).join('')}` : '')
+    : `<div class="empty">${state.q || state.showSnoozed ? emptyMsg() : 'Nothing due today. Set a due date or move a task to Today.'}</div>`;
+  if (state.todayMounted !== state.todaySel) {
+    state.todayMounted = state.todaySel;
+    const m = findMsg(state.todaySel);
+    if (m) mountPanel($('#todayPanel'), m, { autoBody: true });
+    else $('#todayPanel').innerHTML = '';
+  }
+}
+
+/* ---------- View E: Triage ---------- */
+const TRI_KEYS = [
+  { group:'Priority', keys:[['1','High','t-red'], ['2','Medium','t-amber'], ['3','Low','t-blue'], ['0','None','']] },
+  { group:'Effort',   keys:[['7','Quick win','t-green'], ['8','Moderate','t-teal'], ['9','Complex','t-purple']] },
+  { group:'Plan',     keys:[['d','Due date'], ['w','Waiting'], ['s','Snooze to tomorrow'], ['S','Snooze until…', '', '⇧S']] },
+  { group:'Close',    keys:[['c','Complete + archive'], ['u','Unflag']] },
+  { group:'Reply',    keys:[['r','Reply'], ['a','Reply all']] },
+  { group:'More',     keys:[['e','Notes'], ['l','Checklist'], ['o','Open in Outlook'], ['Escape','Exit', '', 'Esc']] },
+];
+const triAlive = id => { const m = findMsg(id); return !!m && !isSnoozed(m); };
+
+function triStart(scope) {
+  state.triScope = scope || state.triScope || 'unsorted';
+  const ids = sorted(state.messages.filter(m => !isSnoozed(m) && (state.triScope === 'all' || getStatus(m) === 'unsorted'))).map(m => m.id);
+  state.tri = { ids, i: 0, touched: new Set(), titles: Object.fromEntries(ids.map(id => [id, taskTitle(findMsg(id))])), mounted: null };
+}
+// A task counts as sorted once it's gone, you've acted on it in triage, or (Unsorted queue) it's no longer Unsorted.
+const triDone = id => { const T = state.tri; return !triAlive(id) || T.touched.has(id) || (state.triScope === 'unsorted' && getStatus(findMsg(id)) !== 'unsorted'); };
+function triMove(dir) {
+  const T = state.tri, n = T.ids.length;
+  for (let k = T.i + dir; k >= 0 && k < n; k += dir) if (!triDone(T.ids[k])) { T.i = k; renderMain(); return; }
+  // nothing further that way: wrap round to anything skipped earlier
+  for (let step = 1; step < n; step++) { const k = (T.i + dir * step + n * n) % n; if (!triDone(T.ids[k])) { T.i = k; renderMain(); return; } }
+  if (triDone(T.ids[T.i])) { T.finished = true; renderMain(); return; }
+  toast('This is the only task left');
+}
+
+function renderTriage() {
+  if (!state.tri) triStart();
+  const T = state.tri;
+  // the current task was completed, unflagged, snoozed or moved: go to the next one still to sort
+  if (!T.finished && T.ids.length && !triAlive(T.ids[T.i])) {
+    let k = T.ids.findIndex((id, n) => n > T.i && !triDone(id));
+    if (k < 0) k = T.ids.findIndex(id => !triDone(id));
+    if (k >= 0) T.i = k; else T.finished = true;
+  }
+  const doneN = T.ids.filter(triDone).length, leftN = T.ids.length - doneN;
+  const curId = T.ids[T.i], m = !T.finished && triAlive(curId) ? findMsg(curId) : null;
+  const pct = T.ids.length ? Math.round(doneN / T.ids.length * 100) : 100;
+
+  if (!$('#triPanel')) {
+    $('#view').innerHTML = `<div class="tri"><aside class="tri-q" id="triQ"></aside><section class="tri-m"><div class="tri-bar" id="triBar"></div><div id="triPanel"></div></section></div>`;
+    $('#triQ').onclick = e => {
+      const sc = e.target.closest('[data-sc]'); if (sc) { triStart(sc.dataset.sc); renderMain(); return; }
+      const r = e.target.closest('[data-k]'); if (r && triAlive(state.tri.ids[+r.dataset.k])) { state.tri.i = +r.dataset.k; state.tri.finished = false; renderMain(); }
+    };
+    $('#triBar').onclick = e => { const b = e.target.closest('[data-key]'); if (b) triKey(b.dataset.key); };
+  }
+  // Sorted tasks drop out of the queue (the one on screen stays until you move on). Keep the list's scroll position.
+  const oldList = $('#triQ .tq-list'), scroll = oldList ? oldList.scrollTop : 0;
+  const rows = T.ids.map((id, k) => [id, k]).filter(([id, k]) => (k === T.i && m) || !triDone(id));
+  $('#triQ').innerHTML = `
+    <div class="tq-h"><b>${state.triScope === 'all' ? 'All tasks' : 'Unsorted'}</b><span class="hint">${doneN} of ${T.ids.length} sorted</span></div>
+    <div class="tabs seg"><button data-sc="unsorted" class="${state.triScope === 'unsorted' ? 'on' : ''}">Unsorted</button><button data-sc="all" class="${state.triScope === 'all' ? 'on' : ''}">All tasks</button></div>
+    <div class="prog"><span style="width:${pct}%"></span></div>
+    <div class="tq-list">${rows.map(([id, k]) => {
+      const x = findMsg(id);
+      return `<div class="tq${k === T.i ? ' cur' : ''}${triDone(id) ? ' done' : ''}" data-k="${k}">
+        ${avatar(x, 22)}<span class="tq-t">${esc(taskTitle(x))}</span>${triDone(id) ? '<span class="ms sm tq-ok">check_circle</span>' : ''}</div>`;
+    }).join('') || '<div class="hint" style="padding:12px">Nothing left to triage.</div>'}</div>`;
+  const list = $('#triQ .tq-list');
+  list.scrollTop = scroll;
+  if (T.shownI !== T.i) { T.shownI = T.i; list.querySelector('.tq.cur')?.scrollIntoView({ block: 'nearest' }); }
+
+  if (!m) {
+    $('#triBar').innerHTML = '';
+    $('#triPanel').innerHTML = `<div class="card-msg"><div class="logo" style="margin:0 auto 12px;width:56px;height:56px"><span class="ms fill" style="font-size:32px!important">celebration</span></div>
+      <h2>All sorted</h2><p class="hint">${doneN} task${doneN === 1 ? '' : 's'} triaged.</p>
+      <p><button class="primary" onclick="setView('table')">${ic('table_rows', '')}Back to Table</button> <button onclick="triStart('all'); renderMain()">Triage all tasks</button></p></div>`;
+    T.mounted = null; return;
+  }
+  const p = getPri(m);
+  $('#triBar').innerHTML = `
+    <div class="tb-nav"><button data-key="k"><kbd>K</kbd><kbd>↑</kbd>Previous</button>
+      <span class="hint">${leftN} left to sort</span>
+      <button class="primary" data-key="j">Next<kbd>J</kbd><kbd>↓</kbd></button></div>
+    <div class="tb-groups">${TRI_KEYS.map(g => `<div class="tb-g"><span class="tb-l">${g.group}</span><div class="tb-k">${g.keys.map(([k, label, tone, cap]) =>
+      `<button data-key="${k}" class="${tone ? 'kchip ' + tone : ''}${(g.group === 'Priority' && +k === p) || (g.group === 'Effort' && +k - 6 === getEffort(m)) ? ' on' : ''}"><kbd>${cap || k.toUpperCase()}</kbd>${label}</button>`).join('')}</div></div>`).join('')}</div>`;
+  if (T.mounted !== m.id) { T.mounted = m.id; mountPanel($('#triPanel'), m, { split: true }); }
+}
+
+async function triKey(k) {
+  const T = state.tri; if (!T) return;
+  if (k === 'j') return triMove(1);
+  if (k === 'k') return triMove(-1);
+  if (k === 'Escape') return setView('table');
+  const m = triAlive(T.ids[T.i]) ? findMsg(T.ids[T.i]) : null; if (!m) return;
+  const P = $('#triPanel .panel');
+  const touch = () => { T.touched.add(m.id); renderMain(); };
+  try {
+    if ('0123'.includes(k)) { await setPriority(m, +k); touch(); }
+    else if ('789'.includes(k)) { await setEffort(m, getEffort(m) === +k - 6 ? 0 : +k - 6); touch(); }
+    else if (k === 'd') { openDue(m, P); T.touched.add(m.id); }
+    else if (k === 'w') openWait([m.id], () => { T.touched.add(m.id); triMove(1); });
+    else if (k === 's') { await snooze(m, 'tomorrow'); touch(); }
+    else if (k === 'S') { T.touched.add(m.id); openSnooze(m); }
+    else if (k === 'c') { if (await completeTask(m, { mode:'none', after:'complete', archive:true })) touch(); }
+    else if (k === 'u') { if (await completeTask(m, { mode:'none', after:'unflag', archive:false })) touch(); }
+    else if (k === 'r' || k === 'a') P?.querySelector(`[data-act=openReply][data-mode=${k === 'a' ? 'replyAll' : 'reply'}]`)?.click();
+    else if (k === 'e') P?.querySelector('[data-act=notes]')?.focus();
+    else if (k === 'l') P?.querySelector('[data-act=cladd]')?.focus();
+    else if (k === 'o') window.open(m.webLink, '_blank', 'noopener');
+  } catch {}
+}
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+  const t = e.target, typing = t.closest?.('input, textarea, select, [contenteditable=true]');
+  if (typing) { if (e.key === 'Escape' && state.view === 'triage') t.blur(); return; }
+  if (e.key === 'n' && $('#tabs')) { e.preventDefault(); openQuick(); return; }
+  if (state.view !== 'triage') { if (e.key === 't' && $('#tabs')) { e.preventDefault(); setView('triage'); } return; }
+  const map = { ArrowDown:'j', ArrowUp:'k', Escape:'Escape' };
+  let k = map[e.key] || (e.key.length === 1 ? (e.key === 'S' ? 'S' : e.key.toLowerCase()) : null);
+  if (!k || !(['j','k','Escape','S'].includes(k) || TRI_KEYS.some(g => g.keys.some(x => x[0] === k)))) return;
+  e.preventDefault(); triKey(k);
+});
+
+/* ---------- Task panel (detail, notes, checklist, reply) ---------- */
+function openTask(id) {
+  const m = findMsg(id); if (!m) return;
+  mountPanel($('#dlgTaskBody'), m, { inDialog: true });
+  $('#dlgTask').showModal();
+}
+
+function mountPanel(root, m, opts = {}) {
+  const meta = getMeta(m), due = getDue(m), uid = Math.random().toString(36).slice(2);
+  root.innerHTML = `
+  <div class="panel" data-id="${esc(m.id)}">
+    <div class="ph">${avatar(m, 44)}<div class="phm">
+      <div class="ttlrow"><div class="ttl" data-part="ttl">${esc(taskTitle(m))}</div>
+        <button class="icon" data-act="rename" title="Rename task" aria-label="Rename task"><span class="ms">edit</span></button></div>
+      <div class="hint" data-part="subj"${meta.title ? '' : ' hidden'}>Email subject: ${esc(m.subject || '(no subject)')}</div>
+      <div class="hint">${esc(fromName(m))} &lt;${esc(m.from?.emailAddress?.address || '')}&gt; · received ${fmtDay(new Date(m.receivedDateTime))} ·
+        <a href="${esc(m.webLink)}" target="_blank" rel="noopener">Open in Outlook</a></div>
+      <div class="c-badges">${taskBadges(m, { status:true })}</div>
+    </div></div>
+    <div class="ptools">
+      <button data-act="openReply" data-mode="reply"${meta.quick ? ' hidden' : ''}>${ic('reply', '')}Reply</button>
+      <button data-act="openReply" data-mode="replyAll"${meta.quick ? ' hidden' : ''}>${ic('reply_all', '')}Reply all</button>
+      <span class="sep"></span>
+      <button class="tonal" data-act="askClose" data-close="complete">${ic('task_alt', '')}Mark complete</button>
+      <button data-act="askClose" data-close="unflag">${ic('outlined_flag', '')}Unflag</button>
+      ${snoozeSelect(isSnoozed(m))}
+    </div>
+    <div class="confirm" data-part="confirm" hidden>
+      <span class="ctext" data-part="ctext"></span>
+      <label class="inline"><input type="checkbox" data-part="carch"> Move to Archive</label>
+      <span class="sp"></span>
+      <button class="text" data-act="cancelClose">Cancel</button>
+      <button class="primary" data-act="doClose">Confirm</button>
+    </div>
+    <div class="p-grid${opts.inDialog || opts.split ? ' split' : ''}">
+    <section class="p-email"><h4>Conversation <span class="hint" data-part="tcount"></span></h4><div data-part="body"></div></section>
+    <div class="p-side">
+    <section class="composer" data-part="composer" hidden>
+      <h4><span data-part="rtitle">Reply</span><span class="sp"></span>
+        <select data-act="tpl"><option value="">Insert template…</option>${state.templates.map((t, i) => `<option value="${i}">${esc(t.name)}</option>`).join('')}</select></h4>
+      <div class="editor" data-part="editor" contenteditable="true"></div>
+      <div class="sigprev">${state.signature || '<span class="hint">No signature set. Add one under “Signature and templates”.</span>'}</div>
+      <div class="after">
+        <span class="hint">After sending</span>
+        <div class="tabs seg" data-part="after">
+          <button data-after="complete" class="on">${ic('task_alt', '')}Mark complete</button>
+          <button data-after="keep">${ic('flag', '')}Keep flagged</button>
+          <button data-after="wait">${ic('hourglass_top', '')}Waiting</button>
+        </div>
+        <label class="inline" data-part="rarchwrap"><input type="checkbox" data-part="rarch" checked> Move to Archive</label>
+        <span class="chase" data-part="chasewrap" hidden>${ic('alarm', '')}Chase on <input type="date" data-part="cdate"> <input type="time" data-part="ctime" title="Optional, defaults to the time you send the reply"></span>
+      </div>
+      <div class="actions">
+        <button class="text" data-act="discard">Discard</button>
+        <button class="primary" data-act="send">${ic('send', '')}<span data-part="sendlbl">Send and complete</span></button>
+      </div>
+    </section>
+    <div class="ctrls">
+      <label>Priority ${priSelect(m)}</label>
+      <label>Effort ${effortSelect(m)}</label>
+      <button data-act="waiting" class="${getStatus(m) === 'waiting' ? 'tonal' : ''}">${ic('hourglass_top', '')}<span>${getStatus(m) === 'waiting' ? 'Waiting on ✓' : 'Mark as waiting on'}</span></button>
+      <button data-act="due" class="tonal ${dueClass(due)}">${ic('event', '')}<span>${esc(fmtDue(due, true))}</span></button>
+    </div>
+    ${isSnoozed(m) ? `<div class="banner">${ic('snooze', '')}Snoozed until ${fmtDay(new Date(meta.snoozeUntil))} ${fmtTime(new Date(meta.snoozeUntil))}</div>` : ''}
+    ${meta.newReply ? `<div class="banner info">${ic('mark_email_unread', '')}New reply from ${esc(fromName(m))}, ${fmtDay(new Date(m.receivedDateTime))} ${fmtTime(new Date(m.receivedDateTime))}</div>` : ''}
+    ${getStatus(m) === 'waiting' ? `<div class="banner ${isChaseDue(m) ? 'due' : ''}">${ic(isChaseDue(m) ? 'notification_important' : 'hourglass_top', '')}
+      <span>Waiting${meta.waitingSince ? ` since ${fmtDay(new Date(meta.waitingSince))} (${daysAgo(meta.waitingSince)} days)` : ''}${meta.chaseAt ? ` · ${isChaseDue(m) ? 'chase was due' : 'chase'} ${chaseText(meta.chaseAt)}` : ' · no chase date'}</span>
+      <span class="sp"></span>${isChaseDue(m) ? `<button class="tonal" data-act="chase">${ic('reply', '')}Chase now</button>` : ''}<button class="text" data-act="editChase">${meta.chaseAt ? 'Change' : 'Set chase date'}</button></div>` : ''}
+    <section><h4>Checklist</h4><div data-part="cl"></div>
+      <input type="text" class="cl-add" data-act="cladd" placeholder="Add an item and press Enter"></section>
+    <section><h4>Notes</h4><textarea data-act="notes" placeholder="Notes only you can see">${esc(meta.notes || '')}</textarea></section>
+    </div></div>
+  </div>`;
+  const P = root.querySelector('.panel');
+  const cur = () => findMsg(P.dataset.id);
+
+  const renderCl = () => {
+    const items = getMeta(cur() || m).checklist || [];
+    P.querySelector('[data-part=cl]').innerHTML = items.map((c, i) =>
+      `<div class="cl-item${c.d ? ' done' : ''}"><input type="checkbox" data-act="clchk" data-i="${i}"${c.d ? ' checked' : ''}><span>${esc(c.t)}</span><button data-act="cldel" data-i="${i}" title="Remove" aria-label="Remove"><span class="ms sm">close</span></button></div>`).join('');
+  };
+  const saveCl = items => { const x = cur(); if (x) patchTask(x, { meta: { checklist: items } }).then(renderCl, renderCl); renderCl(); };
+  renderCl();
+
+  const showBody = async () => {
+    const box = P.querySelector('[data-part=body]');
+    const x = cur(); if (!x) return;
+    box.innerHTML = '<span class="hint">Loading…</span>';
+    let msgs;
+    try {
+      if (x.conversationId) {
+        msgs = (await graphAll(`/me/messages?$filter=${convFilter(x.conversationId)}&$select=id,from,toRecipients,ccRecipients,receivedDateTime,uniqueBody,isDraft,parentFolderId&$top=50`))
+          .filter(inThread).sort((a, b) => new Date(b.receivedDateTime) - new Date(a.receivedDateTime));
+      }
+      if (!msgs?.length) {
+        const full = await graph('GET', `/me/messages/${enc(x.id)}?$select=id,from,toRecipients,ccRecipients,receivedDateTime,body`);
+        msgs = [{ ...full, uniqueBody: full.body }];
+      }
+    } catch (e) {
+      box.innerHTML = `<div class="banner">${ic('error', '')}Couldn’t load the email: ${esc(e.message)} <button class="text" data-act="retryBody">Try again</button></div>`;
+      console.error('Email load failed', e);
+      return;
+    }
+    P.querySelector('[data-part=tcount]').textContent = msgs.length > 1 ? `· ${msgs.length} messages, newest first` : '';
+    const names = r => (r || []).map(p => esc(p.emailAddress?.name || p.emailAddress?.address)).join(', ');
+    const inner = b => {
+      const c = b?.content || '';
+      if (b?.contentType !== 'html') return `<pre style="white-space:pre-wrap;font-family:inherit">${esc(c)}</pre>`;
+      const m2 = c.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+      return m2 ? m2[1] : c;
+    };
+    const doc = msgs.map(y => `<div class="msg${isMine(y) ? ' me' : ''}${y.id === x.id ? ' task' : ''}">
+        <div class="hd"><b>${esc(y.from?.emailAddress?.name || y.from?.emailAddress?.address || '')}</b>${isMine(y) ? ' (you)' : ''} · ${fmtDay(new Date(y.receivedDateTime))} ${fmtTime(new Date(y.receivedDateTime))}
+        <div class="to">To: ${names(y.toRecipients)}${y.ccRecipients?.length ? ' · Cc: ' + names(y.ccRecipients) : ''}</div></div>${inner(y.uniqueBody)}</div>`).join('');
+    box.innerHTML = `<iframe class="body" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>`;
+    box.firstChild.srcdoc = `<base target="_blank"><style>
+      html{background:#fff;filter:invert(.88) hue-rotate(180deg)} img,video,picture,[style*="background-image"]{filter:invert(1) hue-rotate(180deg)}
+      body{margin:0;font-family:Calibri,Arial,sans-serif;font-size:11pt} .msg{padding:14px 16px;border-bottom:6px solid #e5e7eb}
+      .msg.me{background:#f1f5fb} .hd{font:13px Arial,sans-serif;color:#444;margin-bottom:10px} .hd b{color:#000} .to{font-size:12px;color:#777;margin-top:2px}
+    </style>${doc}`;
+    if (getMeta(x).newReply) setTimeout(() => { const y = cur(); if (y && getMeta(y).newReply) patchTask(y, { meta: { newReply: null } }).catch(() => {}); }, 1500);
+  };
+  showBody();
+
+  P.onchange = e => {
+    const x = cur(); if (!x) return;
+    const a = e.target.dataset.act;
+    if (a === 'pri') setPriority(x, +e.target.value).catch(() => {});
+    if (a === 'effort') { e.target.className = 'sel-chip t-' + (+e.target.value ? EFFORT[+e.target.value].tone : 'grey'); setEffort(x, +e.target.value).catch(() => {}); }
+    if (a === 'notes') patchTask(x, { meta: { notes: e.target.value || null } }).catch(() => {});
+    if (a === 'clchk') { const items = [...(getMeta(x).checklist || [])]; items[+e.target.dataset.i] = { ...items[+e.target.dataset.i], d: e.target.checked }; saveCl(items); }
+    if (a === 'snooze' && e.target.value) {
+      const v = e.target.value; e.target.value = '';
+      snooze(x, v).then(() => { if (opts.inDialog && v !== 'pick') $('#dlgTask').close(); }).catch(() => {});
+    }
+    if (a === 'tpl' && e.target.value !== '') {
+      const t = state.templates[+e.target.value]; e.target.value = '';
+      const first = (x.from?.emailAddress?.name || '').split(/[\s,]+/)[0] || '';
+      const ed = P.querySelector('[data-part=editor]');
+      ed.insertAdjacentHTML('beforeend', t.html.replace(/\{name\}/gi, esc(first)));
+      ed.focus();
+    }
+  };
+  P.onkeydown = e => {
+    if (e.target.dataset.act === 'cladd' && e.key === 'Enter' && e.target.value.trim()) {
+      const x = cur(); if (!x) return;
+      saveCl([...(getMeta(x).checklist || []), { t: e.target.value.trim(), d: false }]);
+      e.target.value = '';
+    }
+  };
+  P.onclick = async e => {
+    const seg = e.target.closest('[data-after]');
+    if (seg) {
+      P.querySelectorAll('[data-after]').forEach(x => x.classList.toggle('on', x === seg));
+      const k = seg.dataset.after;
+      P.querySelector('[data-part=rarchwrap]').hidden = k !== 'complete';
+      P.querySelector('[data-part=chasewrap]').hidden = k !== 'wait';
+      P.querySelector('[data-part=sendlbl]').textContent = { complete:'Send and complete', keep:'Send', wait:'Send and wait' }[k];
+      return;
+    }
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const x = cur(); if (!x) return;
+    const a = b.dataset.act;
+    if (a === 'cldel') { const items = [...(getMeta(x).checklist || [])]; items.splice(+b.dataset.i, 1); saveCl(items); }
+    if (a === 'retryBody') showBody();
+    if (a === 'due') openDue(x, P);
+    const refreshPanel = () => {
+      if (!P.querySelector('[data-part=editor]').textContent.trim() && cur()) mountPanel(root, cur(), opts);
+      else { const w = getStatus(cur() || x) === 'waiting'; const wb = P.querySelector('[data-act=waiting]'); wb.className = w ? 'tonal' : ''; wb.querySelector('span:last-child').textContent = w ? 'Waiting on ✓' : 'Mark as waiting on'; }
+    };
+    if (a === 'waiting') {
+      if (getStatus(x) === 'waiting') setWaiting(x, false).then(refreshPanel).catch(() => {});
+      else openWait([x.id], refreshPanel);
+    }
+    if (a === 'editChase') openWait([x.id], refreshPanel);
+    if (a === 'chase') {
+      const tpl = state.templates.find(t => /chase/i.test(t.name));
+      const first = (x.from?.emailAddress?.name || '').split(/[\s,]+/)[0] || '';
+      P.querySelector('[data-act=openReply][data-mode=reply]').click();
+      const edt = P.querySelector('[data-part=editor]');
+      if (!edt.textContent.trim()) edt.innerHTML = tpl ? tpl.html.replace(/\{name\}/gi, esc(first)) : `<p>Hi ${esc(first)},</p><p>Just following up on this. Is there any update?</p>`;
+      P.querySelector('[data-after=wait]').click();
+    }
+    if (a === 'rename') {
+      const t = P.querySelector('[data-part=ttl]');
+      if (t.querySelector('input')) return;
+      t.innerHTML = `<input type="text" class="ttl-in" value="${esc(taskTitle(x))}" placeholder="${esc(x.subject || '')}">`;
+      const inp = t.firstChild; inp.focus(); inp.select();
+      let done = false;
+      const finish = async save => {
+        if (done) return; done = true;
+        const v = inp.value.trim();
+        const title = save && v && v !== x.subject ? v : (save ? null : getMeta(x).title || null);
+        t.textContent = title || x.subject || '(no subject)';
+        P.querySelector('[data-part=subj]').hidden = !title;
+        if (!save || title === (getMeta(x).title || null)) return;
+        try {
+          await patchTask(x, { meta: { title } });
+          const evId = getMeta(x).eventId;
+          if (evId) graph('PATCH', `/me/events/${enc(evId)}`, { subject: '📌 ' + taskTitle(x) }).catch(() => {});
+          toast(title ? 'Task renamed' : 'Name reset to the email subject');
+        } catch {}
+      };
+      inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } };
+      inp.onblur = () => finish(true);
+    }
+    const comp = P.querySelector('[data-part=composer]'), ed = P.querySelector('[data-part=editor]');
+    const conf = P.querySelector('[data-part=confirm]');
+    if (a === 'openReply') {
+      P.dataset.rmode = b.dataset.mode;
+      P.querySelectorAll('[data-act=openReply]').forEach(x => x.classList.toggle('on', x === b));
+      P.querySelector('[data-part=rtitle]').textContent = b.dataset.mode === 'replyAll' ? 'Reply all' : 'Reply';
+      comp.hidden = false; conf.hidden = true; ed.focus();
+    }
+    if (a === 'discard') {
+      if (ed.textContent.trim() && !confirm('Discard this reply?')) return;
+      ed.innerHTML = ''; comp.hidden = true; P.querySelectorAll('[data-act=openReply]').forEach(x => x.classList.remove('on'));
+    }
+    if (a === 'askClose') {
+      const k = b.dataset.close; conf.dataset.close = k;
+      P.querySelector('[data-part=ctext]').innerHTML = k === 'complete' ? `${ic('task_alt', '')}<b>Mark complete</b> without replying` : `${ic('outlined_flag', '')}<b>Unflag</b> (removes it from your tasks)`;
+      P.querySelector('[data-part=carch]').checked = k === 'complete';
+      conf.hidden = false;
+    }
+    if (a === 'cancelClose') conf.hidden = true;
+    const run = async (args, btns) => {
+      btns.forEach(x => x.disabled = true);
+      const done = await completeTask(x, args);
+      btns.forEach(x => x.disabled = false);
+      if (!done) return;
+      if (args.after === 'keep') { ed.innerHTML = ''; comp.hidden = true; setTimeout(showBody, 2500); return; }
+      if (opts.inDialog) $('#dlgTask').close(); else remount();
+    };
+    if (a === 'doClose') run({ mode:'none', after: conf.dataset.close, archive: P.querySelector('[data-part=carch]').checked }, [b]);
+    if (a === 'send') {
+      if (!ed.textContent.trim()) { toast('Write a reply first.', true); ed.focus(); return; }
+      const after = P.querySelector('[data-part=after] .on').dataset.after;
+      run({ mode: P.dataset.rmode || 'reply', html: ed.innerHTML.trim(), after, archive: after === 'complete' && P.querySelector('[data-part=rarch]').checked,
+            chaseAt: after === 'wait' ? chaseFrom(P.querySelector('[data-part=cdate]').value, P.querySelector('[data-part=ctime]').value) : undefined }, [b]);
+    }
+  };
+  function remount() { const x = cur(); if (x && !opts.inDialog) { state.todayMounted = null; renderMain(); } }
+}
+
+/* ---------- Reply / complete ---------- */
+function insertReply(draftBody, replyHtml) {
+  const ours = `<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:11pt">${replyHtml}${state.signature ? '<br>' + state.signature : ''}</div><br>`;
+  if (draftBody.contentType !== 'html') return ours + `<hr><pre style="white-space:pre-wrap;font-family:inherit">${esc(draftBody.content)}</pre>`;
+  const html = draftBody.content || '';
+  return /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, t => t + ours) : ours + html;
+}
+
+/** mode: reply | replyAll | none. after: keep | wait | complete | unflag. archive: move to Archive afterwards. Returns true on success. */
+async function completeTask(m, { mode, html, after, archive, quiet, chaseAt }) {
+  let stage = 'reply';
+  try {
+    if (mode !== 'none') {
+      const draft = await graph('POST', `/me/messages/${enc(m.id)}/${mode === 'replyAll' ? 'createReplyAll' : 'createReply'}`, {});
+      await graph('PATCH', `/me/messages/${enc(draft.id)}`, { body: { contentType:'HTML', content: insertReply(draft.body, html) } });
+      await graph('POST', `/me/messages/${enc(draft.id)}/send`);
+    }
+    const now = new Date().toISOString();
+    if (after === 'keep') {
+      await patchTask(m, { meta: { repliedAt: now } }).catch(() => {});
+      if (!quiet) toast('Reply sent. Task kept flagged.');
+      return true;
+    }
+    if (after === 'wait') {
+      stage = 'wait';
+      await patchTask(m, { categories: catsWith(m, STATUS_CATS, WAIT_CAT), meta: { waitingSince: now, chaseAt: chaseAt || null, repliedAt: mode !== 'none' ? now : getMeta(m).repliedAt } });
+      await syncChaseEvent(m);
+      if (!quiet) toast(mode === 'none' ? 'Moved to Waiting on' : 'Reply sent. Task moved to Waiting on.');
+      return true;
+    }
+    dropChaseEvent(m);
+    stage = 'flag';
+    // Finished tasks keep nothing behind: no calendar slot, no chase reminder, no FlaggedFlow tags.
+    const slot = getMeta(m).eventId;
+    if (slot) graph('DELETE', `/me/events/${enc(slot)}`).catch(() => {});
+    await graph('PATCH', `/me/messages/${enc(m.id)}`, { flag: { flagStatus: after === 'unflag' ? 'notFlagged' : 'complete' },
+      categories: (m.categories || []).filter(c => !OUR_CATS.includes(c)) });
+    state.handled.add(m.id);
+    if (archive) { stage = 'archive'; await graph('POST', `/me/messages/${enc(m.id)}/move`, { destinationId: 'archive' }); }
+    state.messages = state.messages.filter(x => x.id !== m.id);
+    state.table.selected.delete(m.id);
+    renderMain();
+    if (!quiet) toast([mode !== 'none' ? 'Reply sent' : '', after === 'unflag' ? 'unflagged' : 'marked complete', archive ? 'archived' : ''].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()));
+    return true;
+  } catch (e) {
+    const msg = { reply:'Reply failed, nothing was changed', wait:'Couldn’t move to Waiting on', flag:'Couldn’t update the flag', archive:'Flag updated, but couldn’t move to Archive' }[stage];
+    toast(`${msg}: ${e.message}`, true);
+    if (stage !== 'reply') refresh(true);
+    if (quiet) throw e;
+    return false;
+  }
+}
+
+/* ---------- Due date dialog ---------- */
+let duePanel = null;
+function openDue(m, panelEl) {
+  state.dueFor = m.id; duePanel = panelEl;
+  let d = getDue(m);
+  if (!d || (!d.getHours() && !d.getMinutes())) { const base = d || addDays(new Date(), 1); d = new Date(base); d.setHours(9, 0, 0, 0); }
+  $('#dueWhen').value = toLocalInput(d);
+  $('#dueCal').checked = true;
+  $('#dueClear').hidden = !getDue(m);
+  $('#dlgDue').showModal();
+}
+function refreshDueButton(m) {
+  const b = duePanel?.querySelector('[data-act=due]'); if (!b) return;
+  b.innerHTML = ic('event', '') + `<span>${esc(fmtDue(getDue(m), true))}</span>`; b.className = 'tonal ' + dueClass(getDue(m));
+}
+$('#dueSave').onclick = async () => {
+  const m = findMsg(state.dueFor); if (!m || !$('#dueWhen').value) return;
+  const due = new Date($('#dueWhen').value);
+  $('#dueSave').disabled = true;
+  try {
+    if ($('#dueCal').checked) await upsertEvent(m, due, +$('#dueLen').value);
+    else await patchTask(m, { flag: dueFlag(due) });
+    $('#dlgDue').close(); refreshDueButton(m); toast('Due date saved');
+    if (state.view === 'week') { await loadWeek(); renderMain(); }
+  } catch (e) { toast('Couldn’t save due date: ' + e.message, true); }
+  finally { $('#dueSave').disabled = false; }
+};
+$('#dueClear').onclick = async () => {
+  const m = findMsg(state.dueFor); if (!m) return;
+  try {
+    await removeEvent(m);
+    await patchTask(m, { flag: { flagStatus:'flagged', startDateTime:null, dueDateTime:null } });
+    $('#dlgDue').close(); refreshDueButton(m); toast('Due date cleared');
+    if (state.view === 'week') { await loadWeek(); renderMain(); }
+  } catch (e) { toast('Couldn’t clear due date: ' + e.message, true); }
+};
+$('#dueCancel').onclick = () => $('#dlgDue').close();
+
+/* ---------- Snooze dialog ---------- */
+function openSnooze(m) {
+  state.snoozeFor = m.id;
+  $('#snoozeWhen').value = toLocalInput(snoozeDate('tomorrow'));
+  $('#dlgSnooze').showModal();
+}
+$('#snoozeSave').onclick = async () => {
+  const m = findMsg(state.snoozeFor); if (!m || !$('#snoozeWhen').value) return;
+  const d = new Date($('#snoozeWhen').value);
+  try {
+    await patchTask(m, { meta: { snoozeUntil: d.toISOString() } });
+    $('#dlgSnooze').close(); if ($('#dlgTask').open) $('#dlgTask').close();
+    toast('Snoozed until ' + fmtDay(d) + ' ' + fmtTime(d));
+  } catch {}
+};
+$('#snoozeCancel').onclick = () => $('#dlgSnooze').close();
+
+/* ---------- Signature + templates dialog ---------- */
+function renderTplList() {
+  $('#tplList').innerHTML = state.templates.length
+    ? state.templates.map((t, i) => `<div class="tpl-row"><b>${esc(t.name)}</b><button class="text" data-edit="${i}">Edit</button><button class="text danger" data-del="${i}">Delete</button></div>`).join('')
+    : '<div class="hint">No templates yet.</div>';
+}
+function clearTplEditor() { state.editingTpl = null; $('#tplName').value = ''; $('#tplEditor').innerHTML = ''; }
+
+$('#btnSettings').onclick = () => {
+  $('#storeWhere').textContent = state.store === 'onedrive'
+    ? 'Saved in your OneDrive under Apps › (this app’s name) (signature.html and the templates folder). You can edit those files directly; reload this page to pick up changes.'
+    : 'OneDrive isn’t available, so these are saved in this browser only.';
+  $('#sigEditor').innerHTML = state.signature;
+  clearTplEditor(); renderTplList();
+  $('#setupWhere').textContent = CONFIG_FROM_FILE
+    ? 'Using the app registration in config.js next to this page.'
+    : 'The app registration IDs are saved on this device only. Copy the setup link to set up another device, or send it to a colleague in your organisation.';
+  $('#setupReset').hidden = CONFIG_FROM_FILE;
+  $('#dlgSettings').showModal();
+};
+$('#setupCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(setupLink()); toast('Setup link copied'); }
+  catch { prompt('Copy this setup link:', setupLink()); }
+};
+$('#setupReset').onclick = () => {
+  if (!confirm('Forget the app registration IDs on this device and sign out? You can enter them again or open a setup link.')) return;
+  localStorage.removeItem(SETUP_KEY);
+  msalApp.logoutRedirect({ account });
+};
+$('#setClose').onclick = () => $('#dlgSettings').close();
+
+$('#sigSave').onclick = async () => {
+  const html = $('#sigEditor').innerHTML.trim();
+  state.signature = ($('#sigEditor').textContent.trim() || /<img/i.test(html)) ? html : '';
+  saveLocal();
+  if (state.store === 'onedrive') { try { await putFile('signature.html', state.signature); } catch (e) { return toast('Couldn’t save to OneDrive: ' + e.message, true); } }
+  toast('Signature saved');
+};
+
+$('#tplList').onclick = async e => {
+  const ei = e.target.dataset.edit, di = e.target.dataset.del;
+  if (ei !== undefined) { const t = state.templates[+ei]; state.editingTpl = +ei; $('#tplName').value = t.name; $('#tplEditor').innerHTML = t.html; }
+  if (di !== undefined) {
+    const t = state.templates[+di];
+    if (!confirm(`Delete the template “${t.name}”?`)) return;
+    try { if (state.store === 'onedrive' && t.id) await graph('DELETE', `/me/drive/items/${enc(t.id)}`); }
+    catch (err) { if (err.status !== 404) return toast('Couldn’t delete: ' + err.message, true); }
+    state.templates.splice(+di, 1); saveLocal(); clearTplEditor(); renderTplList(); toast('Template deleted');
+  }
+};
+$('#tplNew').onclick = clearTplEditor;
+$('#tplSave').onclick = async () => {
+  const name = $('#tplName').value.trim().replace(/[\\/:*?"<>|#%]/g, '-');
+  const html = $('#tplEditor').innerHTML.trim();
+  if (!name || !$('#tplEditor').textContent.trim()) return toast('Give the template a name and some text.', true);
+  const old = state.editingTpl != null ? state.templates[state.editingTpl] : null;
+  if ((!old || old.name !== name) && state.templates.some(t => t.name.toLowerCase() === name.toLowerCase())) return toast('A template with that name already exists.', true);
+  let id = old?.id;
+  if (state.store === 'onedrive') {
+    try {
+      const item = await putFile(`templates/${enc(name)}.html`, html);
+      if (old?.id && old.name !== name) await graph('DELETE', `/me/drive/items/${enc(old.id)}`).catch(() => {});
+      id = item.id;
+    } catch (e) { return toast('Couldn’t save to OneDrive: ' + e.message, true); }
+  }
+  const t = { id, name, html };
+  if (old) state.templates[state.editingTpl] = t; else state.templates.push(t);
+  state.templates.sort((a, b) => a.name.localeCompare(b.name));
+  saveLocal(); clearTplEditor(); renderTplList(); toast('Template saved');
+};
+
+/* ---------- Quick add ---------- */
+async function quickFolderId() {
+  if (state.quickFolder) return state.quickFolder;
+  const name = 'Quick tasks';
+  const found = (await graph('GET', `/me/mailFolders?$filter=${enc(`displayName eq '${name}'`)}&$select=id`)).value[0];
+  state.quickFolder = found ? found.id : (await graph('POST', '/me/mailFolders', { displayName: name })).id;
+  return state.quickFolder;
+}
+function openQuick() {
+  ['#qTitle', '#qBody', '#qList', '#qDue'].forEach(id => $(id).value = '');
+  $('#qPri').value = '0'; $('#qEff').value = '0'; $('#qCal').checked = false;
+  $('#dlgQuick').showModal(); $('#qTitle').focus();
+}
+$('#qDue').oninput = () => { if ($('#qDue').value && !$('#qDue').value.endsWith('00:00')) $('#qCal').checked = true; };
+$('#qCancel').onclick = () => $('#dlgQuick').close();
+$('#qTitle').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#qSave').click(); } };
+$('#qSave').onclick = async () => {
+  const title = $('#qTitle').value.trim();
+  if (!title) { toast('Give the task a name.', true); $('#qTitle').focus(); return; }
+  const p = +$('#qPri').value, due = $('#qDue').value ? new Date($('#qDue').value) : null;
+  const checklist = $('#qList').value.split('\n').map(t => t.trim()).filter(Boolean).map(t => ({ t, d: false }));
+  const me = { emailAddress: { address: state.me || account.username, name: account.name || '' } };
+  const nowIso = new Date().toISOString();
+  $('#qSave').disabled = true;
+  try {
+    const folder = await quickFolderId();
+    const msg = await graph('POST', `/me/mailFolders/${enc(folder)}/messages`, {
+      subject: title,
+      body: { contentType:'Text', content: $('#qBody').value.trim() || ' ' },
+      from: me, sender: me, toRecipients: [me], isRead: true,
+      categories: p ? [PRI[p].name] : [],
+      flag: due ? dueFlag(due) : { flagStatus:'flagged' },
+      singleValueExtendedProperties: [
+        { id: PROP, value: JSON.stringify({ quick: true, ...(checklist.length ? { checklist } : {}), ...(+$('#qEff').value ? { effort: +$('#qEff').value } : {}) }) },
+        { id: 'Integer 0x0E07', value: '1' },            // a finished item rather than a draft
+        { id: 'SystemTime 0x0E06', value: nowIso },       // received time, so it sorts as new
+      ],
+    });
+    $('#dlgQuick').close();
+    await refresh(true);
+    const m = findMsg(msg.id);
+    if (m && due && $('#qCal').checked) await upsertEvent(m, due, 30).catch(e => toast('Task added, but the calendar slot failed: ' + e.message, true));
+    toast('Task added');
+  } catch (e) { toast('Couldn’t add the task: ' + e.message, true); }
+  finally { $('#qSave').disabled = false; }
+};
+$('#fabAdd').onclick = openQuick;
+
+/* ---------- Waiting on dialog ---------- */
+let waitCtx = null;
+function openWait(ids, done) {
+  waitCtx = { ids, done };
+  const one = ids.length === 1 ? findMsg(ids[0]) : null, c = one && getMeta(one).chaseAt ? new Date(getMeta(one).chaseAt) : null;
+  $('#waitDate').value = c ? ymd(c) : '';
+  $('#waitTime').value = c ? toLocalInput(c).slice(11) : '';
+  $('#dlgWait').showModal();
+}
+async function saveWait(chaseAt) {
+  const { ids, done } = waitCtx; $('#dlgWait').close();
+  let ok = 0;
+  for (const id of ids) { const m = findMsg(id); if (!m) continue; try { await setWaiting(m, true, chaseAt); ok++; } catch {} }
+  toast(chaseAt ? `Waiting on · chase ${chaseText(chaseAt)}` : 'Marked as waiting on', ok < ids.length);
+  renderMain(); done?.();
+}
+$('#waitSave').onclick = () => saveWait(chaseFrom($('#waitDate').value, $('#waitTime').value));
+$('#waitClear').onclick = () => saveWait(null);
+$('#waitCancel').onclick = () => $('#dlgWait').close();
+
+/* ---------- Hover tooltips (notes) ---------- */
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest?.('[data-tip]'); const tip = $('#tip');
+  if (!el) { tip.hidden = true; return; }
+  tip.textContent = el.dataset.tip; tip.hidden = false;
+  const r = el.getBoundingClientRect(), w = Math.min(360, window.innerWidth - 24);
+  tip.style.maxWidth = w + 'px';
+  tip.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px';
+  const below = r.bottom + 8, h = tip.offsetHeight;
+  tip.style.top = (below + h > window.innerHeight - 12 ? r.top - h - 8 : below) + 'px';
+});
+
+/* ---------- Startup ---------- */
+$('#taskClose').onclick = () => $('#dlgTask').close();
+$('#btnSignOut').onclick = () => msalApp.logoutRedirect({ account });
+
+/* ---------- Desktop notifications (while FlaggedFlow is open) ---------- */
+const NOTIFY_ON = 'flaggedFlow:notify', NOTIFIED = 'flaggedFlow:notified';
+const notifyEnabled = () => 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(NOTIFY_ON) === '1';
+function paintNotify() {
+  const on = notifyEnabled();
+  $('#btnNotify').innerHTML = `<span class="ms${on ? ' fill' : ''}">${on ? 'notifications_active' : 'notifications_off'}</span>`;
+  $('#btnNotify').title = on ? 'Desktop notifications are on (click to turn off)' : 'Turn on desktop notifications';
+  $('#btnNotify').style.color = on ? 'var(--c-amber)' : '';
+}
+function notifyItems() {
+  const now = new Date(), out = [];
+  for (const m of state.messages) {
+    if (isSnoozed(m)) continue;
+    const meta = getMeta(m), t = taskTitle(m);
+    if (meta.newReply) out.push({ key:`r:${m.id}`, title:'New reply', body:`${fromName(m)}: ${t}`, id:m.id });
+    if (isChaseDue(m)) out.push({ key:`c:${m.id}:${meta.chaseAt}`, title:'Chase due', body:t, id:m.id });
+    const d = getDue(m);
+    if (d && +startOfDay(d) === +startOfDay(now)) {
+      const timed = d.getHours() || d.getMinutes(), at = timed ? d : new Date(new Date(d).setHours(8, 0, 0, 0));
+      if (at <= now) out.push({ key:`d:${m.id}:${d.toISOString()}`, title: timed ? `Due now (${fmtTime(d)})` : 'Due today', body:t, id:m.id });
+    }
+  }
+  return out;
+}
+const loadSeen = () => { try { return JSON.parse(localStorage.getItem(NOTIFIED) || '[]'); } catch { return []; } };
+const saveSeen = arr => { try { localStorage.setItem(NOTIFIED, JSON.stringify(arr.slice(-500))); } catch {} };
+function notifyCheck() {
+  if (!notifyEnabled()) return;
+  const seenArr = loadSeen(), seen = new Set(seenArr);
+  const fresh = notifyItems().filter(x => !seen.has(x.key));
+  if (!fresh.length) return;
+  const show = (title, body, id, tag) => {
+    const n = new Notification(title, { body, tag });
+    n.onclick = () => { window.focus(); if (id) openTask(id); n.close(); };
+  };
+  if (fresh.length > 3) show(`${fresh.length} tasks need attention`, fresh.slice(0, 3).map(x => `${x.title}: ${x.body}`).join('\n') + '\n…', null, 'summary');
+  else fresh.forEach(x => show(x.title, x.body, x.id, x.key));
+  saveSeen([...seenArr, ...fresh.map(x => x.key)]);
+}
+$('#btnNotify').onclick = async () => {
+  if (notifyEnabled()) { localStorage.setItem(NOTIFY_ON, '0'); paintNotify(); toast('Desktop notifications off'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { toast('Notifications are blocked for this site. Allow them in the browser’s site settings.', true); return; }
+  localStorage.setItem(NOTIFY_ON, '1');
+  // don't replay everything that's already outstanding; only alert on what happens from now
+  saveSeen([...loadSeen(), ...notifyItems().map(x => x.key)]);
+  paintNotify();
+  new Notification('FlaggedFlow notifications are on', { body: 'You’ll get alerts for new replies, chases due and tasks becoming due while FlaggedFlow is open.' });
+};
+
+function renderSetup(err) {
+  const here = APP_URL;
+  $('#app').innerHTML = `<form class="card-msg setup" id="setupForm">
+    <h2>Set up FlaggedFlow</h2>
+    <p class="hint" style="margin:0">FlaggedFlow signs in with an app registration in your organisation's Microsoft Entra ID. Enter its IDs below. They're saved on this device only. If someone sent you a setup link, open that instead.</p>
+    <label class="rowl">Application (client) ID<input type="text" id="setClient" autocomplete="off" spellcheck="false" placeholder="12345678-abcd-1234-abcd-1234567890ab"></label>
+    <label class="rowl">Directory (tenant) ID<input type="text" id="setTenant" autocomplete="off" spellcheck="false" placeholder="GUID or contoso.onmicrosoft.com"></label>
+    <div class="err" id="setupErr">${esc(err || '')}</div>
+    <div class="actions" style="margin-top:0"><button class="primary" type="submit">Save and continue</button></div>
+    <details><summary>How to create the app registration</summary><ol>
+      <li>In the Entra admin center, go to <b>App registrations → New registration</b>. Accounts in this organisational directory only.</li>
+      <li>Under <b>Redirect URI</b>, pick <b>Single-page application (SPA)</b> and enter <code>${esc(here)}</code></li>
+      <li>Under <b>API permissions</b>, add these Microsoft Graph delegated permissions: User.Read, Mail.ReadWrite, Mail.Send, Calendars.ReadWrite, MailboxSettings.ReadWrite, Files.ReadWrite.AppFolder. Grant admin consent if your organisation requires it.</li>
+      <li>Copy the <b>Application (client) ID</b> and <b>Directory (tenant) ID</b> from the Overview page into the boxes above.</li>
+    </ol></details>
+  </form>`;
+  $('#setupForm').onsubmit = e => {
+    e.preventDefault();
+    try { saveSetup($('#setClient').value, $('#setTenant').value); location.reload(); }
+    catch (x) { $('#setupErr').textContent = x.message; }
+  };
+}
+function renderSignedOut() {
+  $('#app').innerHTML = `<div class="card-msg"><h2>FlaggedFlow</h2><p>Your flagged Outlook emails as a task list. Plan them on a board or across your week, then reply and archive when they're done.</p><p><button class="primary" id="btnSignIn"><span class="ms">login</span>Sign in with Microsoft</button></p></div>`;
+  $('#btnSignIn').onclick = () => msalApp.loginRedirect({ scopes: SCOPES });
+}
+
+function startPolling() {
+  setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]')) refresh(true); }, CONFIG.pollSeconds * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('dialog[open]')) refresh(true); });
+}
+
+async function init() {
+  if (!CONFIG.clientId || !CONFIG.tenantId || CONFIG.clientId.startsWith('YOUR')) { renderSetup(window.__setupLinkError); return; }
+  if (window.__setupFromLink) setTimeout(() => toast('Setup saved on this device'), 300);
+  msalApp = new msal.PublicClientApplication({
+    auth: { clientId: CONFIG.clientId, authority: `https://login.microsoftonline.com/${CONFIG.tenantId}`, redirectUri: APP_URL },
+    cache: { cacheLocation: 'localStorage' },
+  });
+  try {
+    const resp = await msalApp.handleRedirectPromise();
+    account = resp?.account || msalApp.getAllAccounts()[0];
+  } catch (e) { toast('Sign-in failed: ' + e.message, true); }
+  if (!account) { renderSignedOut(); return; }
+  msalApp.setActiveAccount(account);
+  renderShell(); renderMain();
+  await Promise.all([loadFiles(), ensureCategories(), loadIdentity(), ensureFlaggedCalendar()]);
+  if (state.view === 'week') await loadWeek().catch(() => {});
+  await refresh();
+  await migrateEvents().catch(() => {});
+  await linkOldEvents().catch(() => {});
+  cleanupFinished(true);
+  startPolling();
+}
+init();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
