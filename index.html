@@ -127,6 +127,13 @@
   .search { display:flex; align-items:center; gap:8px; height:48px; padding:0 16px; border-radius:24px; background:var(--md-surface-container-high); color:var(--md-on-surface-variant); flex:0 1 340px; }
   .search input { border:none !important; background:transparent; padding:0 !important; min-height:0; flex:1; }
   .chip { height:32px; padding:0 16px; border-radius:8px; border:1px solid var(--md-outline-variant); color:var(--md-on-surface-variant); }
+  .len-row { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--md-on-surface-variant); min-width:0; }
+  .len-chips { display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:thin; scroll-snap-type:x proximity; overscroll-behavior-x:contain; }
+  .len-chips .chip { flex:none; scroll-snap-align:start; font-size:14px; }
+  .len-custom { display:flex; gap:8px; }
+  .len-custom input { width:96px; flex:none; }
+  .len-custom select { flex:1; }
+  .len-row.off { opacity:.45; pointer-events:none; }
   .chip.on { background:var(--md-secondary-container); color:var(--md-on-secondary-container); border-color:transparent; }
   .status { margin-left:auto; color:var(--md-on-surface-variant); font-size:12px; }
   .empty, .card-msg { background:var(--md-surface-container-low); border-radius:16px; padding:48px; text-align:center; color:var(--md-on-surface-variant); }
@@ -552,9 +559,13 @@
   <div class="dlg-b">
     <label class="rowl">Due<input type="datetime-local" id="dueWhen"></label>
     <label class="inline"><input type="checkbox" id="dueCal" checked> Add a time slot to my Outlook calendar</label>
-    <label class="rowl">Time slot length
-      <select id="dueLen"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select>
-    </label>
+    <div class="len-row" id="dueLenRow"><span>How long the task will take</span>
+      <div class="len-chips" id="dueLenChips" role="radiogroup" aria-label="How long the task will take"></div>
+      <div class="len-custom" id="dueLenCustom" hidden>
+        <input type="number" id="dueLenN" min="1" step="1" inputmode="numeric" aria-label="Amount">
+        <select id="dueLenU" aria-label="Unit"><option value="1">minutes</option><option value="60">hours</option><option value="1440">days</option></select>
+      </div>
+    </div>
   </div>
   <div class="dlg-f">
     <button class="left text danger" id="dueClear">Clear due date</button>
@@ -1990,9 +2001,41 @@ function openDue(m, panelEl) {
   let d = getDue(m);
   if (!d || (!d.getHours() && !d.getMinutes())) { const base = d || addDays(new Date(), 1); d = new Date(base); d.setHours(9, 0, 0, 0); }
   $('#dueWhen').value = toLocalInput(d);
-  $('#dueCal').checked = true;
+  $('#dueCal').checked = true; $('#dueLenRow').classList.remove('off');
+  $('#dueLenN').value = ''; setDueLen(slotMinutes(m));
   $('#dueClear').hidden = !getDue(m);
   $('#dlgDue').showModal();
+}
+// How long the calendar slot is: preset chips, or Custom with an amount and unit
+const DUE_LENS = [[5, '5 mins'], [10, '10 mins'], [15, '15 mins'], [30, '30 mins'], [60, '1 hr'], [120, '2 hrs'], [180, '3 hrs'], [240, '4 hrs'], [1440, '1 day']];
+const fmtLen = n => n % 1440 === 0 ? `${n / 1440} day${n === 1440 ? '' : 's'}` : n % 60 === 0 ? `${n / 60} hr${n === 60 ? '' : 's'}` : n > 60 ? `${Math.floor(n / 60)} hr ${n % 60} mins` : `${n} mins`;
+function setDueLen(mins) {
+  const preset = DUE_LENS.some(([n]) => n === mins);
+  $('#dueLenChips').innerHTML = DUE_LENS.map(([n, l]) => `<button type="button" class="chip${preset && n === mins ? ' on' : ''}" data-len="${n}" role="radio" aria-checked="${preset && n === mins}">${l}</button>`).join('')
+    + `<button type="button" class="chip${preset ? '' : ' on'}" data-len="custom" role="radio" aria-checked="${!preset}">${preset ? 'Custom…' : 'Custom: ' + fmtLen(mins)}</button>`;
+  $('#dueLenCustom').hidden = preset;
+  if (!preset) { const u = mins % 1440 === 0 ? 1440 : mins % 60 === 0 ? 60 : 1; $('#dueLenU').value = u; $('#dueLenN').value = mins / u; }
+  $('#dueLenChips').querySelector('.on')?.scrollIntoView({ block:'nearest', inline:'center' });
+}
+function dueLenMinutes() {
+  const on = $('#dueLenChips .on');
+  if (on && on.dataset.len !== 'custom') return +on.dataset.len;
+  const n = parseFloat($('#dueLenN').value);
+  return n > 0 ? Math.round(n * +$('#dueLenU').value) : 0;
+}
+$('#dueLenChips').onclick = e => {
+  const b = e.target.closest('[data-len]'); if (!b) return;
+  $('#dueLenChips').querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-checked', c === b); });
+  const custom = b.dataset.len === 'custom';
+  $('#dueLenCustom').hidden = !custom;
+  if (custom) { if (!$('#dueLenN').value) { $('#dueLenN').value = 45; $('#dueLenU').value = 1; } $('#dueLenN').focus(); $('#dueLenN').select(); }
+};
+$('#dueCal').onchange = () => $('#dueLenRow').classList.toggle('off', !$('#dueCal').checked);
+function slotMinutes(m) {
+  const id = getMeta(m).eventId, ev = id && (state.weekEvents || []).find(x => x.id === id);
+  if (!ev || ev.isAllDay) return CONFIG.defaultSlot;
+  const n = Math.round((new Date(ev.end.dateTime) - new Date(ev.start.dateTime)) / 6e4);
+  return n > 0 ? n : CONFIG.defaultSlot;
 }
 function refreshDueButton(m) {
   const b = duePanel?.querySelector('[data-act=due]'); if (!b) return;
@@ -2000,10 +2043,11 @@ function refreshDueButton(m) {
 }
 $('#dueSave').onclick = async () => {
   const m = findMsg(state.dueFor); if (!m || !$('#dueWhen').value) return;
-  const due = new Date($('#dueWhen').value);
+  const due = new Date($('#dueWhen').value), len = dueLenMinutes();
+  if ($('#dueCal').checked && !len) { toast('Enter how long the task will take', true); $('#dueLenN').focus(); return; }
   $('#dueSave').disabled = true;
   try {
-    if ($('#dueCal').checked) await upsertEvent(m, due, +$('#dueLen').value);
+    if ($('#dueCal').checked) await upsertEvent(m, due, len);
     else await patchTask(m, { flag: dueFlag(due) });
     $('#dlgDue').close(); refreshDueButton(m); toast('Due date saved');
     if (state.view === 'week') { await loadWeek(); renderMain(); }
